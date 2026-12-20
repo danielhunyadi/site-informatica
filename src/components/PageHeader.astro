@@ -1,5 +1,7 @@
 ---
 import { u } from '../lib/url';
+import { getLang, ui } from '../i18n';
+const lang = getLang(Astro.url);
 interface Props { eyebrow?: string; title: string; lead?: string; crumbs?: { label: string; href?: string }[] }
 const { eyebrow, title, lead, crumbs = [] } = Astro.props;
 ---
@@ -7,7 +9,7 @@ const { eyebrow, title, lead, crumbs = [] } = Astro.props;
   <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(59_102_245/0.15)_1px,transparent_0)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent)]"></div>
   <div class="container-site relative py-14 sm:py-20">
     <nav aria-label="Breadcrumb" class="mb-6 text-sm text-slate-500 dark:text-slate-400">
-      <a href={u('/')} class="hover:text-brand-700">Acasă</a>
+      <a href={u(lang === 'en' ? '/en/' : '/')} class="hover:text-brand-700">{ui[lang].home}</a>
       {crumbs.map((c) => <><span class="mx-2">/</span>{c.href ? <a href={u(c.href)} class="hover:text-brand-700">{c.label}</a> : <span class="text-slate-800 dark:text-slate-200">{c.label}</span>}</>)}
     </nav>
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}

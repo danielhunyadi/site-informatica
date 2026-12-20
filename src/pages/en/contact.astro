@@ -1,0 +1,29 @@
+---
+import { u } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { contactEn as contact } from '../../data/site';
+const items = [
+  { l: 'Address', v: contact.address, h: contact.mapUrl },
+  { l: 'Phone', v: contact.phone, h: `tel:${contact.phoneHref}` },
+  { l: 'Fax', v: contact.fax },
+  { l: 'E-mail', v: contact.email, h: `mailto:${contact.email}` },
+];
+---
+<Base title="Contact" description="Contact Computer Science, Faculty of Sciences, ULBS.">
+  <PageHeader eyebrow="Department" title="Contact" crumbs={[{ label: 'Contact' }]} lead="Faculty of Sciences, “Lucian Blaga” University of Sibiu." />
+  <div class="container-site grid gap-10 py-16 lg:grid-cols-2">
+    <dl class="grid gap-4 sm:grid-cols-2">
+      {items.map((i) => (
+        <div class="card">
+          <dt class="eyebrow">{i.l}</dt>
+          <dd class="mt-2 font-medium text-slate-900 dark:text-white">{i.h ? <a href={u(i.h)} class="hover:text-brand-700">{i.v}</a> : i.v}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
+      <iframe title="Map – Faculty of Sciences, ULBS" class="h-80 w-full lg:h-full" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=24.137%2C45.788%2C24.157%2C45.800&layer=mapnik&marker=45.7940%2C24.1470"></iframe>
+    </div>
+  </div>
+</Base>

@@ -1,9 +1,11 @@
 ---
 import { u } from '../lib/url';
 import type { CollectionEntry } from 'astro:content';
-interface Props { post: CollectionEntry<'news'> }
+import { getLang, ui } from '../i18n';
+interface Props { post: CollectionEntry<'news'> | CollectionEntry<'newsEn'> }
 const { post } = Astro.props;
-const fmt = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
+const lang = getLang(Astro.url);
+const fmt = new Intl.DateTimeFormat(ui[lang].dateLocale, { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <article class="card group relative flex flex-col">
   <div class="flex items-center gap-3 text-xs">
@@ -11,7 +13,7 @@ const fmt = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', ye
     <time datetime={post.data.date.toISOString()} class="text-slate-500">{fmt.format(post.data.date)}</time>
   </div>
   <h3 class="mt-4 text-lg font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-brand-300">
-    <a href={u(`/noutati/${post.id}`)} class="after:absolute after:inset-0">{post.data.title}</a>
+    <a href={u(lang === 'en' ? `/en/news/${post.id}` : `/noutati/${post.id}`)} class="after:absolute after:inset-0">{post.data.title}</a>
   </h3>
   <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{post.data.summary}</p>
 </article>

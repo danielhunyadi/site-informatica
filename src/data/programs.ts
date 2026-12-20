@@ -5,7 +5,7 @@
 export type Link = { label: string; href: string; note?: string };
 export type Program = {
   slug: string;
-  level: 'Licență' | 'Master';
+  level: string;
   title: string;
   eyebrow: string;
   crumb: string;

@@ -1,13 +1,16 @@
 ---
 import { u } from '../lib/url';
-import { nav, contact, site, externalLinks } from '../data/site';
+import { t } from '../data/site';
+import { getLang, ui } from '../i18n';
+const lang = getLang(Astro.url);
+const { nav, contact, site, externalLinks } = t(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="mt-24 bg-slate-950 text-slate-400">
   <div class="container-site grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
     <div>
-      <a href={u('/')} class="flex items-center gap-2.5 font-display text-lg font-bold text-white">
-        <img src={u('/favicon.svg')} alt="" width="32" height="32" /> Informatică ULBS
+      <a href={u(lang === 'en' ? '/en/' : '/')} class="flex items-center gap-2.5 font-display text-lg font-bold text-white">
+        <img src={u('/favicon.svg')} alt="" width="32" height="32" /> {site.name}
       </a>
       <p class="mt-4 max-w-xs text-sm">{site.fullName}<br />{site.university}</p>
       <address class="mt-4 space-y-1 text-sm not-italic">
@@ -27,7 +30,7 @@ const year = new Date().getFullYear();
   </div>
   <div class="border-t border-slate-800">
     <div class="container-site flex flex-col gap-3 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-      <p>© 2008 – {year} Domeniul Informatică, ULBS</p>
+      <p>© 2008 – {year} {ui[lang].copyright}</p>
       <div class="flex gap-4">{externalLinks.map((l) => <a href={u(l.href)} class="hover:text-white" target="_blank" rel="noopener">{l.label}</a>)}</div>
     </div>
   </div>

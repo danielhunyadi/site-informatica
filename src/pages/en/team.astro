@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import { staff, associateStaff } from '../../data/staff';
+---
+<Base title="Team" description="Academic staff of Computer Science, ULBS.">
+  <PageHeader eyebrow="Department" title="Team" crumbs={[{ label: 'Team' }]} lead="The academic staff teaching on the Computer Science bachelor’s and master’s programmes." />
+  <div class="container-site py-16">
+    <label class="relative block max-w-md">
+      <span class="sr-only">Search by name</span>
+      <input id="staff-search" type="search" placeholder="Search by name…" class="w-full rounded-full border border-slate-300 bg-white px-5 py-3 text-sm shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900" />
+    </label>
+
+    <section data-staff-section class="mt-12">
+      <h2 class="text-2xl font-bold">Academic staff</h2>
+      <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {staff.map((p) => <PersonCard p={p} />)}
+      </ul>
+    </section>
+
+    <section data-staff-section class="mt-16">
+      <h2 class="text-2xl font-bold">Associate staff</h2>
+      <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {associateStaff.map((p) => <PersonCard p={p} />)}
+      </ul>
+    </section>
+
+    <p id="staff-empty" class="mt-8 hidden text-slate-500">No results.</p>
+  </div>
+</Base>
+<script>
+  const input = document.getElementById('staff-search') as HTMLInputElement;
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-staff-section]')];
+  const empty = document.getElementById('staff-empty')!;
+  const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  input.addEventListener('input', () => {
+    const q = norm(input.value.trim());
+    let total = 0;
+    for (const sec of sections) {
+      let shown = 0;
+      for (const li of sec.querySelectorAll<HTMLElement>('li[data-name]')) {
+        const ok = norm(li.dataset.name!).includes(q);
+        li.hidden = !ok;
+        if (ok) shown++;
+      }
+      sec.hidden = shown === 0;
+      total += shown;
+    }
+    empty.classList.toggle('hidden', total > 0);
+  });
+</script>

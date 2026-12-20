@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LinkList from '../../components/LinkList.astro';
+import { admitere2026, toLinks } from '../../data/docs';
+const steps = [
+  { t: 'Choose a programme', d: 'The Computer Science bachelor’s or one of the STIA and Cybersecurity (taught in English) master’s programmes.' },
+  { t: 'Prepare your documents', d: 'Check the list of documents required for the programme you chose.' },
+  { t: 'Apply online', d: 'Submit your application on the ULBS admission platform.' },
+  { t: 'Follow the results', d: 'Confirm your place within the deadlines in the calendar.' },
+];
+---
+<Base title="Admission 2027" description="Admission 2027 to the Computer Science bachelor’s and the STIA and Cybersecurity master’s programmes, ULBS: calendar, criteria, documents, fees.">
+  <PageHeader eyebrow="Programmes" title="Admission 2027" crumbs={[{ label: 'Admission' }]} lead="Everything you need to know to become a Computer Science student, at bachelor’s or master’s level.">
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="https://admitere.ulbsibiu.ro" target="_blank" rel="noopener" class="btn-primary">Apply online ↗</a>
+      <a href="https://stiinte.ulbsibiu.ro/admitere/" target="_blank" rel="noopener" class="btn-ghost">Faculty of Sciences admission ↗</a>
+    </div>
+  </PageHeader>
+  <section class="container-site pt-12">
+    <div class="flex gap-4 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
+      <span class="text-xl" aria-hidden="true">ℹ</span>
+      <p><strong>The official documents for the 2027 admission have not been published yet.</strong> Until they are, the 2026 admission documents are listed below for reference. The calendar, number of places and fees may change. The documents are in Romanian.</p>
+    </div>
+  </section>
+  <section class="container-site py-16">
+    <h2 class="text-2xl font-bold">Admission steps</h2>
+    <ol class="mt-8 grid gap-5 md:grid-cols-4">
+      {steps.map((s, i) => (
+        <li class="card"><span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-300">0{i + 1}</span><h3 class="mt-2 font-semibold">{s.t}</h3><p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{s.d}</p></li>
+      ))}
+    </ol>
+  </section>
+  <section class="container-site grid gap-10 pb-8 lg:grid-cols-2">
+    <div>
+      <h2 class="text-2xl font-bold">Bachelor – Computer Science</h2>
+      <div class="mt-6"><LinkList items={toLinks(admitere2026.licenta, 'en')} /></div>
+    </div>
+    <div>
+      <h2 class="text-2xl font-bold">Master – STIA and Cybersecurity</h2>
+      <p class="mt-2 text-sm text-slate-500">For Cybersecurity, admission also includes an English language proficiency test.</p>
+      <div class="mt-6"><LinkList items={toLinks(admitere2026.master, 'en')} /></div>
+    </div>
+  </section>
+  <section class="container-site py-12">
+    <h2 class="text-2xl font-bold">General documents</h2>
+    <div class="mt-6 max-w-3xl"><LinkList items={toLinks(admitere2026.general, 'en')} /></div>
+  </section>
+</Base>
