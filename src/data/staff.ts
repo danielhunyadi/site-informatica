@@ -30,7 +30,7 @@ const team: Person[] = [
 ];
 
 const associates: Person[] = [
-  { firstName: 'Dana', lastName: 'Simian', email: 'dana.simian@ulbsibiu.ro', title: 'Prof. univ. dr.', web: 'https://web.ulbsibiu.ro/dana.simian/index.html' },
+  { firstName: 'Dana', lastName: 'Simian', email: 'dana.simian@ulbsibiu.ro', title: 'Prof. univ. dr.', web: 'https://web.ulbsibiu.ro/dana.simian/index.html', cv: '/docs/cv/dana.simian-cv.pdf', lucrari: '/docs/cv/dana.simian-lucrari.pdf' },
   { firstName: 'Alin', lastName: 'Pepenar', email: 'alin.pepenar@ulbsibiu.ro' },
   { firstName: 'Valentina', lastName: 'Lazăr', email: 'valentinalazar.dev@gmail.com' },
   { firstName: 'Sergiu', lastName: 'Dilimoț', email: 'sergiu-valentin.dilimot@visma.com' },
