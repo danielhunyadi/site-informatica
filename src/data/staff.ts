@@ -1,5 +1,5 @@
 export type Person = {
-  title: string;
+  title?: string;
   firstName: string;
   lastName: string;
   email: string;
@@ -27,7 +27,23 @@ const team: Person[] = [
 ];
 
 const associates: Person[] = [
-  { title: 'Prof. univ. dr.', firstName: 'Dana', lastName: 'Simian', email: 'dana.simian@ulbsibiu.ro', web: 'https://web.ulbsibiu.ro/dana.simian/index.html' },
+  { firstName: 'Dana', lastName: 'Simian', email: 'dana.simian@ulbsibiu.ro', title: 'Prof. univ. dr.', web: 'https://web.ulbsibiu.ro/dana.simian/index.html' },
+  { firstName: 'Alin', lastName: 'Pepenar', email: 'alin.pepenar@ulbsibiu.ro' },
+  { firstName: 'Valentina', lastName: 'Lazăr', email: 'valentinalazar.dev@gmail.com' },
+  { firstName: 'Sergiu', lastName: 'Dilimoț', email: 'sergiu-valentin.dilimot@visma.com' },
+  { firstName: 'Marius', lastName: 'Amza', email: 'mariusamza@gmail.com' },
+  { firstName: 'Cătălin', lastName: 'Mihacea', email: 'catalin.mihacea@agilenetworks.tech' },
+  { firstName: 'Alexandru', lastName: 'Romaniuc', email: 'romaniuc_alexandrugabriel@yahoo.com' },
+  { firstName: 'Dan', lastName: 'Candea', email: 'dan.candea@gmail.com' },
+  { firstName: 'Ovidiu', lastName: 'Bernaschi', email: 'ovidiu.bernaschi@inovitec.eu' },
+  { firstName: 'Adrian', lastName: 'Marcu', email: 'adrian.marcu8@gmail.com' },
+  { firstName: 'Felix', lastName: 'Husac', email: 'husacfelix@gmail.com' },
+  { firstName: 'George', lastName: 'Zamfir', email: 'georgemadalin.zamfir@ulbsibiu.ro' },
+  { firstName: 'Gabriel', lastName: 'Babă', email: 'gabriel.baba@nagarro.com' },
+  { firstName: 'Valentin', lastName: 'Ogrean', email: 'valentin.ogrean@gmail.com' },
+  { firstName: 'Ana-Maria', lastName: 'Antonescu', email: 'ana6maria.antonescu@gmail.com' },
+  { firstName: 'Alin', lastName: 'Golumbeanu', email: 'golumbeanualin@gmail.com' },
+  { firstName: 'Viorel', lastName: 'Porumbescu', email: 'viorelporumbescu@outlook.com' },
 ];
 
 const byName = (a: Person, b: Person) =>
