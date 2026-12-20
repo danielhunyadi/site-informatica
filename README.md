@@ -77,4 +77,3 @@ Pentru un domeniu propriu, ștergeți `BASE_PATH` din workflow și setați `SITE
 ## De completat
 - Pagina de licență conține o listă generală de discipline; înlocuiți-o cu planul de învățământ real.
 - Data știrii „Admitere 2026” (1 martie) este provizorie.
-- Adresa `ionela.maniua@ulbsibiu.ro` e preluată exact de pe site-ul vechi (posibil greșeală de tipar).
