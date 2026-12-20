@@ -5,13 +5,13 @@ import LinkList from '../components/LinkList.astro';
 import { OLD } from '../data/site';
 import { admitere2026, toLinks } from '../data/docs';
 const steps = [
-  { t: 'Alege programul', d: 'Licență în Informatică sau master STIA.' },
+  { t: 'Alege programul', d: 'Licență în Informatică sau unul dintre masterele STIA și Cybersecurity (în limba engleză).' },
   { t: 'Pregătește actele', d: 'Verifică lista actelor necesare pentru programul ales.' },
   { t: 'Înscrie-te online', d: 'Completează dosarul pe platforma de admitere a ULBS.' },
   { t: 'Urmărește rezultatele', d: 'Confirmă locul în termenele din calendar.' },
 ];
 ---
-<Base title="Admitere 2026" description="Admiterea 2026 la licență (Informatică) și master (STIA), ULBS: calendar, criterii, acte, taxe.">
+<Base title="Admitere 2026" description="Admiterea 2026 la licență (Informatică) și master (STIA, Cybersecurity), ULBS: calendar, criterii, acte, taxe.">
   <PageHeader eyebrow="Programe" title="Admitere 2026" crumbs={[{ label: 'Admitere' }]} lead="Tot ce trebuie să știi pentru a deveni student la Informatică, la licență sau la master.">
     <div class="mt-8 flex flex-wrap gap-3">
       <a href="https://admitere.ulbsibiu.ro" target="_blank" rel="noopener" class="btn-primary">Înscriere online ↗</a>
@@ -32,7 +32,8 @@ const steps = [
       <div class="mt-6"><LinkList items={toLinks(admitere2026.licenta)} /></div>
     </div>
     <div>
-      <h2 class="text-2xl font-bold">Master – STIA</h2>
+      <h2 class="text-2xl font-bold">Master – STIA și Cybersecurity</h2>
+      <p class="mt-2 text-sm text-slate-500">Pentru Cybersecurity, admiterea include și un test de competență lingvistică în limba engleză.</p>
       <div class="mt-6"><LinkList items={toLinks(admitere2026.master)} /></div>
     </div>
   </section>

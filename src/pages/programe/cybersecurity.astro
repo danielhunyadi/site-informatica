@@ -1,0 +1,77 @@
+---
+import { u } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LinkList from '../../components/LinkList.astro';
+import { cybersecurity } from '../../data/docs';
+
+// Sursa: descrierea programului și planul de învățământ 2026–2028 (stiinte.ulbsibiu.ro)
+const semesters = [
+  { s: 'Anul I · Semestrul 1', c: ['Cybersecurity Introduction', 'Security of Information Systems', 'Open Source Intelligence (OSINT)', 'Security in Cloud'] },
+  { s: 'Anul I · Semestrul 2', c: ['Programming Cryptographic Systems', 'Intelligent Systems in Risk Analysis', 'CyberSecurity and Cyber Warfare', 'Opțional: Vulnerability Analysis of Computer Systems / Design of Governmental Security Systems', 'Practical Activity'] },
+  { s: 'Anul II · Semestrul 3', c: ['Computer Network Defence', 'AI/ML for Offensive and Defensive Cyber Security Operations', 'Risk and Damage Management. Organizational Resilience', 'Professional Ethics and Intellectual Property', 'Opțional: Security of Distributed Databases / Security and Privacy'] },
+  { s: 'Anul II · Semestrul 4', c: ['IT Systems Audit and Security Risk Management', 'Web Applications Security', 'Digital Forensics', 'Opțional: Security Management / Project Management in Cybersecurity', 'Dissertation Preparation'] },
+];
+const careers = ['Expert în criminalistică informatică (computer forensics)', 'Administrator de securitate ICT', 'Consultant în securitatea sistemelor ICT', 'Manager de securitate a sistemelor ICT', 'Inginer de tehnologii semantice'];
+const skills = ['Analiza și managementul riscurilor cibernetice', 'Criptografie, autentificare și control al accesului', 'Securitatea rețelelor, a aplicațiilor și a cloud-ului', 'Detectarea și prevenirea atacurilor (malware, phishing, DDoS)', 'Răspuns la incidente și criminalistică digitală', 'Standarde și reglementări: GDPR, NIST, ISO/IEC 27001'];
+const ext = 'https://stiinte.ulbsibiu.ro/oferta-educationala';
+---
+<Base title="Master – Cybersecurity (EN)" description="Masterul Cybersecurity, predat în limba engleză, ULBS: 2 ani, 120 ECTS, învățământ cu frecvență.">
+  <PageHeader eyebrow="Programe · Master acreditat · predare în limba engleză" title="Cybersecurity" crumbs={[{ label: 'Programe' }, { label: 'Master Cybersecurity' }]}
+    lead="Master profesional acreditat, care formează specialiști capabili să protejeze sistemele și informațiile organizațiilor și instituțiilor publice împotriva amenințărilor cibernetice.">
+    <dl class="mt-8 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+      <div class="card p-4"><dt class="text-xs text-slate-500">Durată</dt><dd class="font-display text-2xl font-bold">2 ani</dd></div>
+      <div class="card p-4"><dt class="text-xs text-slate-500">Credite</dt><dd class="font-display text-2xl font-bold">120 ECTS</dd></div>
+      <div class="card p-4"><dt class="text-xs text-slate-500">Formă</dt><dd class="font-display text-2xl font-bold">IF</dd></div>
+      <div class="card p-4"><dt class="text-xs text-slate-500">Limba</dt><dd class="font-display text-2xl font-bold">Engleză</dd></div>
+    </dl>
+  </PageHeader>
+
+  <div class="container-site grid gap-14 py-16 lg:grid-cols-[1fr_22rem]">
+    <div>
+      <h2 class="text-2xl font-bold">Ce vei învăța</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {skills.map((a) => <li class="flex gap-3 rounded-xl border border-slate-200 p-4 dark:border-slate-800"><span class="text-accent-500">✓</span><span>{a}</span></li>)}
+      </ul>
+
+      <h2 class="mt-14 text-2xl font-bold">Discipline</h2>
+      <p class="mt-2 text-sm text-slate-500">Conform planului de învățământ 2026–2028. Disciplinele se predau în limba engleză.</p>
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        {semesters.map((x) => (
+          <div class="card">
+            <p class="eyebrow">{x.s}</p>
+            <ul class="mt-3 space-y-1.5 text-sm">{x.c.map((c) => <li>{c}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="mt-14 text-2xl font-bold">După absolvire</h2>
+      <p class="mt-3 max-w-2xl text-slate-600 dark:text-slate-400">Competențele dobândite îi califică pe absolvenți, conform suplimentului la diplomă și RNCIS, pentru ocupații precum:</p>
+      <ul class="mt-4 grid gap-2 sm:grid-cols-2">{careers.map((c) => <li class="rounded-lg bg-brand-50 px-4 py-2.5 text-sm font-medium text-brand-900 dark:bg-brand-950 dark:text-brand-100">{c}</li>)}</ul>
+
+      <h2 class="mt-14 text-2xl font-bold">Admitere</h2>
+      <p class="mt-3 max-w-2xl text-slate-600 dark:text-slate-400">Pot candida absolvenții de studii de licență sau cei cu o calificare echivalentă. Admiterea constă într-o probă orală și un test de competență lingvistică (ambele cu rezultat admis/respins). Candidații admiși la proba orală sunt clasificați după media examenului de licență.</p>
+      <a href={u('/admitere')} class="btn-primary mt-6">Admitere master</a>
+    </div>
+
+    <aside class="space-y-8">
+      <div>
+        <h2 class="text-lg font-bold">Documente</h2>
+        <div class="mt-4"><LinkList items={cybersecurity.docs} /></div>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold">Planuri de învățământ</h2>
+        <div class="mt-4"><LinkList items={cybersecurity.planuri} /></div>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold">Alte informații</h2>
+        <div class="mt-4"><LinkList items={[
+          { label: 'Fișele disciplinelor', href: `${ext}/fise-discipline/master/matematica-informatica/cyber-en2026.php` },
+          { label: 'ANC', href: `${ext}/anc/2024/cyber_anc` },
+          { label: 'RNCIS', href: `${ext}/rncis/2024/cyber_rncis` },
+          { label: 'Supliment la diplomă', href: `${ext}/supliment%20diploma/2024/cyber-en2024` },
+        ]} /></div>
+      </div>
+    </aside>
+  </div>
+</Base>

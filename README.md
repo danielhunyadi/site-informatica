@@ -29,6 +29,7 @@ Necesită Node.js ≥ 22.
 | `/admitere` | Admitere 2026 | `oferta_educationala/admitere/` |
 | `/programe/licenta` | Licență Informatică | `oferta_educationala/licenta/` |
 | `/programe/master` | Master STIA | `oferta_educationala/master/` |
+| `/programe/cybersecurity` | Master Cybersecurity (EN) | `oferta-educationala/programe de studii/master-cyber-en` |
 | `/studenti` | Licență/disertație, orare, Erasmus+ | `info_studenti/*` |
 | `/cercetare` | Centrul ITI + conferințe | `cercetare/*` |
 
