@@ -79,3 +79,11 @@ Pentru un domeniu propriu, ștergeți `BASE_PATH` din workflow și setați `SITE
 
 ## De completat
 - Data știrii „Admitere 2026” (1 martie) este provizorie.
+
+## Versiunea în limba engleză
+
+- Paginile în engleză sunt în `src/pages/en/` (slug-uri în engleză: `/en/about`, `/en/team`, `/en/admission`, `/en/programmes/bachelor` etc.).
+- Corespondența RO ↔ EN pentru comutatorul din antet este în `src/i18n.ts` (`routes`); tot acolo sunt textele comune ale interfeței.
+- Datele în engleză: `src/data/site.ts` (`navEn`, `siteEn`, `conferencesEn`), `src/data/programs.en.ts`, etichetele `en` din `src/data/docs.ts`.
+- Știrile în engleză sunt în `src/content/news-en/`, cu același nume de fișier ca știrea românească.
+- Documentele (PDF) sunt aceleași ca pentru versiunea română; în engleză sunt marcate „in Romanian”.

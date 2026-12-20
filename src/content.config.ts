@@ -13,4 +13,15 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { news };
+const newsEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news-en' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    category: z.enum(['Admission', 'Conference', 'Students', 'Announcement']),
+    link: z.string().url().optional(),
+  }),
+});
+
+export const collections = { news, newsEn };

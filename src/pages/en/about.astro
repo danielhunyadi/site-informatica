@@ -1,0 +1,29 @@
+---
+import { u } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { partners } from '../../data/site';
+---
+<Base title="About us" description="Computer Science at the Faculty of Sciences, ULBS: study programmes, partnerships, research and scholarships.">
+  <PageHeader eyebrow="Department" title="About us" crumbs={[{ label: 'About us' }]}
+    lead="Computer Science is part of the Department of Mathematics and Computer Science of the Faculty of Sciences, “Lucian Blaga” University of Sibiu." />
+  <div class="container-site grid gap-12 py-16 lg:grid-cols-[1fr_20rem]">
+    <div class="prose-site">
+      <h2>Our programmes</h2>
+      <p>We offer three accredited study programmes: the <a href={u('/en/programmes/bachelor')}>Computer Science</a> bachelor’s programme, accredited at ULBS since the 2010–2011 academic year, and two master’s programmes where graduates can continue their studies: <a href={u('/en/programmes/master')}>Advanced Computer Systems and Technologies (STIA)</a> and <a href={u('/en/programmes/cybersecurity')}>Cybersecurity</a>, a professional master’s taught in English. The bachelor’s and STIA programmes are taught in Romanian.</p>
+      <h2>Close to industry</h2>
+      <p>We work with our IT industry partners: {partners.map((p, i) => <>{i > 0 && (i === partners.length - 1 ? ' and ' : ', ')}<a href={p.url} target="_blank" rel="noopener">{p.name}</a></>)}. Through these partnerships, students have access to internships, training programmes, private scholarships and part-time jobs from their first years of study.</p>
+      <h2>Competitions</h2>
+      <p>Our students take part in hackathons, national student computer science olympiads and project competitions.</p>
+      <h2>Research</h2>
+      <p>Students can join the <a href={u('/en/research#centru')}>Research Centre in Informatics and Information Technology (ITI)</a> and take part in national and international conferences. Every year we organise the international conference <em>Imagination, Creativity, Design, Development</em>, every two years the conference <em>Modelling and Development of Intelligent Systems</em>, and every year the national conference for high-school students <em>Programare, Comunicare, Imaginație, Design</em>.</p>
+      <h2>Scholarships</h2>
+      <ul><li>Study scholarships</li><li>Merit and excellence scholarships</li><li>Social scholarships</li><li>Private scholarships offered by partners</li></ul>
+    </div>
+    <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <div class="card"><p class="font-display text-4xl font-bold text-brand-600 dark:text-brand-300">3</p><p class="mt-1 text-sm">accredited programmes: one bachelor’s and two master’s</p></div>
+      <div class="card"><p class="font-display text-4xl font-bold text-brand-600 dark:text-brand-300">3</p><p class="mt-1 text-sm">conferences organised regularly</p></div>
+      <a href={u('/en/contact')} class="btn-primary w-full">Contact us</a>
+    </aside>
+  </div>
+</Base>

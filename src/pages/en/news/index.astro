@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import NewsCard from '../../../components/NewsCard.astro';
+const posts = (await getCollection('newsEn')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="News" description="News, announcements and events from Computer Science at ULBS.">
+  <PageHeader eyebrow="Department" title="News" crumbs={[{ label: 'News' }]} lead="Announcements about admission, conferences and student life." />
+  <div class="container-site grid gap-6 py-16 md:grid-cols-2 lg:grid-cols-3">
+    {posts.map((post) => <NewsCard post={post} />)}
+  </div>
+</Base>

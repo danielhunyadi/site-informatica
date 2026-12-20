@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { conferencesEn as conferences, OLD } from '../../data/site';
+---
+<Base title="Research" description="The ITI Research Centre and the conferences organised by Computer Science at ULBS: ICDD, MDIS, PCID.">
+  <PageHeader eyebrow="Research" title="Research and conferences" crumbs={[{ label: 'Research' }]} lead="Applied research in computer science, with students directly involved." />
+  <section id="centru" class="container-site scroll-mt-24 py-16">
+    <div class="grid items-center gap-10 rounded-3xl border border-slate-200 bg-slate-50 p-8 sm:p-12 md:grid-cols-[1.5fr_1fr] dark:border-slate-800 dark:bg-slate-900">
+      <div>
+        <p class="eyebrow">Research centre</p>
+        <h2 class="mt-2 text-3xl font-bold">Informatics and Information Technology (ITI)</h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">The centre brings academic staff and students together in research projects and organises the department’s conferences. Interested students can join as early as their bachelor’s studies.</p>
+      </div>
+      <div class="md:text-right"><a href="http://rc-iit.ro/" target="_blank" rel="noopener" class="btn-primary">Centre website ↗</a></div>
+    </div>
+  </section>
+  <section id="conferinte" class="container-site scroll-mt-24">
+    <h2 class="text-3xl font-bold">Conferences</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {conferences.map((c) => (
+        <a href={c.url} target="_blank" rel="noopener" class="card group flex flex-col">
+          <p class="font-display text-3xl font-bold text-brand-600 dark:text-brand-300">{c.short}</p>
+          <p class="mt-1 text-xs font-medium uppercase tracking-wide text-slate-500">{c.freq}</p>
+          <h3 class="mt-4 font-semibold">{c.name}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{c.desc}</p>
+          <span class="mt-auto pt-4 text-sm font-semibold text-brand-700 group-hover:underline dark:text-brand-300">Conference website ↗</span>
+        </a>
+      ))}
+    </div>
+    <a href={`${OLD}/cercetare/conferinte/`} target="_blank" rel="noopener" class="btn-ghost mt-8">Archive of scientific events (in Romanian) ↗</a>
+  </section>
+</Base>

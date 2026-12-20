@@ -100,3 +100,71 @@ export const conferences = [
     desc: 'Conferința națională de informatică pentru elevi de liceu, cu proiecte originale din toată țara.',
   },
 ];
+
+// ——— English ———
+export const siteEn = {
+  name: 'Computer Science ULBS',
+  fullName: 'Computer Science · Faculty of Sciences',
+  university: '“Lucian Blaga” University of Sibiu',
+  description:
+    'Bachelor’s and master’s programmes (STIA, Cybersecurity) in Computer Science at the Faculty of Sciences, “Lucian Blaga” University of Sibiu.',
+};
+
+export const contactEn = { ...contact, address: '5-7 Dr. Ion Rațiu St., 550012 Sibiu, Romania' };
+
+export const navEn: NavGroup[] = [
+  {
+    label: 'Department',
+    items: [
+      { label: 'About us', href: '/en/about', desc: 'Who we are and what we offer' },
+      { label: 'Team', href: '/en/team', desc: 'Academic staff' },
+      { label: 'News', href: '/en/news', desc: 'News and announcements' },
+      { label: 'Contact', href: '/en/contact', desc: 'Address, phone, e-mail' },
+    ],
+  },
+  {
+    label: 'Programmes',
+    items: [
+      { label: 'Admission', href: '/en/admission', desc: 'Calendar, documents, fees' },
+      { label: 'Bachelor – Computer Science', href: '/en/programmes/bachelor', desc: '3 years · 180 ECTS · in Romanian' },
+      { label: 'Master – STIA', href: '/en/programmes/master', desc: '2 years · 120 ECTS · in Romanian' },
+      { label: 'Master – Cybersecurity', href: '/en/programmes/cybersecurity', desc: '2 years · 120 ECTS · taught in English' },
+    ],
+  },
+  {
+    label: 'Students',
+    items: [
+      { label: 'Bachelor / Master thesis', href: '/en/students#licenta-disertatie' },
+      { label: 'Timetable and academic year', href: '/en/students#orare' },
+      { label: 'Erasmus+ mobilities', href: '/en/students#erasmus' },
+    ],
+  },
+  {
+    label: 'Research',
+    items: [
+      { label: 'ITI Research Centre', href: '/en/research#centru' },
+      { label: 'Conferences', href: '/en/research#conferinte' },
+    ],
+  },
+];
+
+export const externalLinksEn: NavItem[] = [
+  { label: 'ULBS', href: 'https://www.ulbsibiu.ro', external: true },
+  { label: 'Faculty of Sciences', href: 'https://stiinte.ulbsibiu.ro', external: true },
+  { label: 'Research centre', href: 'http://rc-iit.ro/', external: true },
+];
+
+export const conferencesEn = conferences.map((c, i) => ({
+  ...c,
+  ...[
+    { freq: 'Annual · May', desc: 'International conference on applied computer science for young researchers: presentations, sessions by IT companies and a round table.' },
+    { freq: 'Biennial · October', desc: 'International conference bringing together researchers and students working on intelligent systems.' },
+    { name: 'Programming, Communication, Imagination, Design', freq: 'Annual · spring', desc: 'National computer science conference for high-school students, with original projects from all over Romania.' },
+  ][i],
+}));
+
+/** Datele comune, în limba cerută. */
+export const t = (lang: 'ro' | 'en') =>
+  lang === 'en'
+    ? { site: siteEn, contact: contactEn, nav: navEn, externalLinks: externalLinksEn, conferences: conferencesEn }
+    : { site, contact, nav, externalLinks, conferences };

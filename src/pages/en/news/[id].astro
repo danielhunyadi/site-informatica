@@ -1,0 +1,22 @@
+---
+import { u } from '../../../lib/url';
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('newsEn');
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={post.data.title} description={post.data.summary}>
+  <PageHeader eyebrow={`${post.data.category} · ${fmt.format(post.data.date)}`} title={post.data.title} lead={post.data.summary}
+    crumbs={[{ label: 'News', href: '/en/news' }, { label: post.data.title }]} />
+  <article class="container-site py-14">
+    <div class="prose-site"><Content /></div>
+    <a href={u('/en/news')} class="btn-ghost mt-12">← Back to news</a>
+  </article>
+</Base>
