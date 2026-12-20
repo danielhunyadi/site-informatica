@@ -9,6 +9,9 @@ export type Person = {
   /** CV și listă de lucrări (PDF în public/docs/cv/) */
   cv?: string;
   lucrari?: string;
+  /** variantele în engleză, afișate pe pagina /en/team (dacă lipsesc, se folosesc cele românești) */
+  cvEn?: string;
+  lucrariEn?: string;
 };
 
 // Sursa: stiinte.ulbsibiu.ro/info/info/catedra/cadre_didactice/ și
@@ -18,7 +21,7 @@ const team: Person[] = [
   { title: 'Conf. univ. dr.', firstName: 'Nicolae', lastName: 'Constantinescu', email: 'nicolae.constantinescu@ulbsibiu.ro', photo: 'nicolae.constantinescu.jpg' },
   { title: 'Lect. univ. dr.', firstName: 'Ralf', lastName: 'Fabian', email: 'ralf.fabian@ulbsibiu.ro', photo: 'ralf.fabian.jpg' },
   { title: 'Lect. univ. dr.', firstName: 'Maria', lastName: 'Flori', email: 'maria.flori@ulbsibiu.ro', photo: 'maria.flori.jpg' },
-  { title: 'Lect. univ. dr.', firstName: 'Ioan-Daniel', lastName: 'Hunyadi', email: 'daniel.hunyadi@ulbsibiu.ro', web: 'https://web.ulbsibiu.ro/daniel.hunyadi', photo: 'daniel.hunyadi.jpg' },
+  { title: 'Lect. univ. dr.', firstName: 'Ioan-Daniel', lastName: 'Hunyadi', email: 'daniel.hunyadi@ulbsibiu.ro', web: 'https://web.ulbsibiu.ro/daniel.hunyadi', photo: 'daniel.hunyadi.jpg', cvEn: '/docs/cv/daniel.hunyadi-cv-en.pdf', lucrariEn: '/docs/cv/daniel.hunyadi-lucrari-en.pdf' },
   { title: 'Lect. univ. dr.', firstName: 'George Constantin', lastName: 'Maniu', email: 'george.maniu@ulbsibiu.ro', photo: 'george.maniu.jpg' },
   { title: 'Lect. univ. dr.', firstName: 'Ionela', lastName: 'Maniu', email: 'ionela.maniu@ulbsibiu.ro', photo: 'ionela.maniu.jpg' },
   { title: 'Lect. univ. dr.', firstName: 'Mircea-Adrian', lastName: 'Mușan', email: 'mircea.musan@ulbsibiu.ro', web: 'https://stiinte.ulbsibiu.ro/info/personal/mircea.musan', photo: 'mircea.musan.jpg' },
