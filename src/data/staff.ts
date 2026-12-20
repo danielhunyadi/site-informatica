@@ -6,6 +6,9 @@ export type Person = {
   web?: string;
   /** fișier din public/images/echipa/ */
   photo?: string;
+  /** CV și listă de lucrări (PDF în public/docs/cv/) */
+  cv?: string;
+  lucrari?: string;
 };
 
 // Sursa: stiinte.ulbsibiu.ro/info/info/catedra/cadre_didactice/ și
@@ -49,7 +52,12 @@ const byName = (a: Person, b: Person) =>
   a.lastName.localeCompare(b.lastName, 'ro') || a.firstName.localeCompare(b.firstName, 'ro');
 
 /** Cadrele didactice, în ordine alfabetică după nume. */
-export const staff = [...team].sort(byName);
+// CV-urile și listele de lucrări: public/docs/cv/<prefix email>-cv.pdf și -lucrari.pdf
+const withDocs = (p: Person): Person => {
+  const id = p.email.split('@')[0];
+  return { ...p, cv: `/docs/cv/${id}-cv.pdf`, lucrari: `/docs/cv/${id}-lucrari.pdf` };
+};
+export const staff = team.map(withDocs).sort(byName);
 /** Cadrele didactice asociate: Dana Simian prima, apoi ceilalți în ordine alfabetică după nume. */
 const first = (p: Person) => (p.email === 'dana.simian@ulbsibiu.ro' ? 0 : 1);
 export const associateStaff = [...associates].sort((a, b) => first(a) - first(b) || byName(a, b));
