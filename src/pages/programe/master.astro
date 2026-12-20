@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import LinkList from '../../components/LinkList.astro';
@@ -16,13 +17,13 @@ const promotii = [['2025 – 2027', '2025_2027'], ['2024 – 2026', '2024_2026']
   <div class="container-site grid gap-14 py-16 lg:grid-cols-[1fr_22rem]">
     <div class="prose-site">
       <h2>De ce STIA</h2>
-      <p>Masterul aprofundează domenii precum sistemele inteligente, arhitecturile software moderne și tehnologiile emergente, în strânsă legătură cu <a href="/cercetare">Centrul de Cercetare ITI</a> și cu partenerii din industrie.</p>
+      <p>Masterul aprofundează domenii precum sistemele inteligente, arhitecturile software moderne și tehnologiile emergente, în strânsă legătură cu <a href={u('/cercetare')}>Centrul de Cercetare ITI</a> și cu partenerii din industrie.</p>
       <p>Studenții masteranzi își pot prezenta lucrările la conferințele organizate de departament, precum ICDD și MDIS.</p>
     </div>
     <aside>
       <h2 class="text-lg font-bold">Planuri de învățământ</h2>
       <div class="mt-4"><LinkList items={promotii.map(([l, p]) => ({ label: `Promoția ${l}`, href: `${OLD}/oferta_educationala/master/${p}/` }))} /></div>
-      <a href="/admitere" class="btn-primary mt-6 w-full">Admitere master</a>
+      <a href={u('/admitere')} class="btn-primary mt-6 w-full">Admitere master</a>
     </aside>
   </div>
 </Base>

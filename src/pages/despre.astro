@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { partners } from '../data/site';
@@ -15,7 +16,7 @@ import { partners } from '../data/site';
       <h2>Competiții</h2>
       <p>Studenții noștri participă la hackathoane, la olimpiadele naționale studențești de informatică și la concursuri de proiecte.</p>
       <h2>Cercetare</h2>
-      <p>Studenții se pot alătura <a href="/cercetare#centru">Centrului de Cercetare în Informatică și Tehnologia Informației (ITI)</a> și pot participa la conferințe naționale și internaționale. Organizăm anual conferința internațională <em>Imagination, Creativity, Design, Development</em>, bianual conferința <em>Modelling and Development of Intelligent Systems</em> și anual conferința națională pentru liceeni <em>Programare, Comunicare, Imaginație, Design</em>.</p>
+      <p>Studenții se pot alătura <a href={u('/cercetare#centru')}>Centrului de Cercetare în Informatică și Tehnologia Informației (ITI)</a> și pot participa la conferințe naționale și internaționale. Organizăm anual conferința internațională <em>Imagination, Creativity, Design, Development</em>, bianual conferința <em>Modelling and Development of Intelligent Systems</em> și anual conferința națională pentru liceeni <em>Programare, Comunicare, Imaginație, Design</em>.</p>
       <h2>Burse</h2>
       <ul><li>Burse de studiu</li><li>Burse de merit și de excelență</li><li>Burse sociale</li><li>Burse private oferite de parteneri</li></ul>
     </div>
@@ -23,7 +24,7 @@ import { partners } from '../data/site';
       <div class="card"><p class="font-display text-4xl font-bold text-brand-600 dark:text-brand-300">2010</p><p class="mt-1 text-sm">anul acreditării programului de licență</p></div>
       <div class="card"><p class="font-display text-4xl font-bold text-brand-600 dark:text-brand-300">2</p><p class="mt-1 text-sm">programe acreditate: licență și master</p></div>
       <div class="card"><p class="font-display text-4xl font-bold text-brand-600 dark:text-brand-300">3</p><p class="mt-1 text-sm">conferințe organizate periodic</p></div>
-      <a href="/contact" class="btn-primary w-full">Contactează-ne</a>
+      <a href={u('/contact')} class="btn-primary w-full">Contactează-ne</a>
     </aside>
   </div>
 </Base>

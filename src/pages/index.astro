@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NewsCard from '../components/NewsCard.astro';
@@ -31,8 +32,8 @@ const highlights = [
           Programe acreditate de licență și master în Informatică, în strânsă legătură cu industria IT și cu cercetarea din Sibiu.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href="/admitere" class="btn bg-white text-brand-900 hover:bg-brand-100">Află despre admitere →</a>
-          <a href="/despre" class="btn border border-white/25 text-white hover:bg-white/10">Despre noi</a>
+          <a href={u('/admitere')} class="btn bg-white text-brand-900 hover:bg-brand-100">Află despre admitere →</a>
+          <a href={u('/despre')} class="btn border border-white/25 text-white hover:bg-white/10">Despre noi</a>
         </div>
       </div>
       <div class="relative hidden lg:block" aria-hidden="true">
@@ -56,7 +57,7 @@ const highlights = [
     <p class="eyebrow">Oferta educațională</p>
     <h2 class="mt-2 text-3xl font-bold sm:text-4xl">Două trepte, un singur drum</h2>
     <div class="mt-10 grid gap-6 md:grid-cols-2">
-      <a href="/programe/licenta" class="card group relative overflow-hidden p-8">
+      <a href={u('/programe/licenta')} class="card group relative overflow-hidden p-8">
         <div class="absolute right-0 top-0 h-full w-1.5 bg-brand-600"></div>
         <p class="text-sm font-semibold text-brand-600 dark:text-brand-300">Licență · acreditat din 2010</p>
         <h3 class="mt-2 text-2xl font-bold">Informatică</h3>
@@ -64,7 +65,7 @@ const highlights = [
         <dl class="mt-6 flex gap-8 text-sm"><div><dt class="text-slate-500">Durată</dt><dd class="font-semibold text-slate-900 dark:text-white">3 ani</dd></div><div><dt class="text-slate-500">Credite</dt><dd class="font-semibold text-slate-900 dark:text-white">180 ECTS</dd></div><div><dt class="text-slate-500">Formă</dt><dd class="font-semibold text-slate-900 dark:text-white">Zi (IF)</dd></div></dl>
         <span class="mt-6 inline-block text-sm font-semibold text-brand-700 group-hover:underline dark:text-brand-300">Detalii program →</span>
       </a>
-      <a href="/programe/master" class="card group relative overflow-hidden p-8">
+      <a href={u('/programe/master')} class="card group relative overflow-hidden p-8">
         <div class="absolute right-0 top-0 h-full w-1.5 bg-accent-500"></div>
         <p class="text-sm font-semibold text-accent-500">Master · acreditat</p>
         <h3 class="mt-2 text-2xl font-bold">Sisteme și tehnologii informatice avansate (STIA)</h3>
@@ -107,7 +108,7 @@ const highlights = [
   <section class="container-site py-12">
     <div class="flex items-end justify-between gap-4">
       <div><p class="eyebrow">Noutăți</p><h2 class="mt-2 text-3xl font-bold sm:text-4xl">Ce se întâmplă la noi</h2></div>
-      <a href="/noutati" class="btn-ghost hidden sm:inline-flex">Toate noutățile</a>
+      <a href={u('/noutati')} class="btn-ghost hidden sm:inline-flex">Toate noutățile</a>
     </div>
     <div class="mt-10 grid gap-6 md:grid-cols-3">{news.map((post) => <NewsCard post={post} />)}</div>
   </section>
@@ -135,7 +136,7 @@ const highlights = [
       <h2 class="relative text-3xl font-bold text-white sm:text-4xl">Admitere 2026</h2>
       <p class="relative mx-auto mt-4 max-w-xl text-brand-100">Calendarul, criteriile, actele necesare și taxele, toate într-un singur loc. Înscrierea se face online.</p>
       <div class="relative mt-8 flex flex-wrap justify-center gap-3">
-        <a href="/admitere" class="btn bg-white text-brand-900 hover:bg-brand-100">Informații admitere</a>
+        <a href={u('/admitere')} class="btn bg-white text-brand-900 hover:bg-brand-100">Informații admitere</a>
         <a href="https://admitere.ulbsibiu.ro" target="_blank" rel="noopener" class="btn border border-white/30 text-white hover:bg-white/10">Înscriere online ↗</a>
       </div>
     </div>
