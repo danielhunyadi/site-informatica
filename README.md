@@ -69,7 +69,7 @@ Documentele sunt în `public/docs/<secțiune>/` și sunt listate în `src/data/d
 Pentru un document nou: copiați fișierul în `public/docs/...` și adăugați o intrare în `docs.ts`.
 `scripts/download-docs.sh` re-descarcă setul inițial de pe site-ul vechi.
 
-Arhivele (admitere, orare) și planurile licenței dinainte de 2022 trimit încă spre site-ul vechi.
+Planurile licenței dinainte de 2022 trimit încă spre site-ul vechi.
 
 ## Publicare pe GitHub Pages
 La fiecare push pe `main`, workflow-ul `.github/workflows/deploy.yml` construiește și publică site-ul
