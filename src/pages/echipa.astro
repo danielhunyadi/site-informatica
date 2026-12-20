@@ -9,7 +9,7 @@ import { staff, associateStaff } from '../data/staff';
   <div class="container-site py-16">
     <label class="relative block max-w-md">
       <span class="sr-only">Caută după nume</span>
-      <input id="staff-search" type="search" placeholder="Caută după nume…" class="w-full rounded-full border border-slate-300 bg-white px-5 py-3 text-sm shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900" />
+      <input id="staff-search" type="search" placeholder="Caută după nume sau domeniu de interes…" class="w-full rounded-full border border-slate-300 bg-white px-5 py-3 text-sm shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900" />
     </label>
 
     <section data-staff-section class="mt-12">
@@ -40,7 +40,7 @@ import { staff, associateStaff } from '../data/staff';
     for (const sec of sections) {
       let shown = 0;
       for (const li of sec.querySelectorAll<HTMLElement>('li[data-name]')) {
-        const ok = norm(li.dataset.name!).includes(q);
+        const ok = norm(li.dataset.search ?? li.dataset.name!).includes(q);
         li.hidden = !ok;
         if (ok) shown++;
       }
