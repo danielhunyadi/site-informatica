@@ -51,8 +51,9 @@ const byName = (a: Person, b: Person) =>
 
 /** Cadrele didactice, în ordine alfabetică după nume. */
 export const staff = [...team].sort(byName);
-/** Cadrele didactice asociate, în ordine alfabetică după nume. */
-export const associateStaff = [...associates].sort(byName);
+/** Cadrele didactice asociate: Dana Simian prima, apoi ceilalți în ordine alfabetică după nume. */
+const first = (p: Person) => (p.email === 'dana.simian@ulbsibiu.ro' ? 0 : 1);
+export const associateStaff = [...associates].sort((a, b) => first(a) - first(b) || byName(a, b));
 
 export const fullName = (p: Person) => `${p.firstName} ${p.lastName}`;
 export const initials = (p: Person) => `${p.firstName[0]}${p.lastName[0]}`.toUpperCase();
