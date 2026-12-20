@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { post: CollectionEntry<'news'> }
+const { post } = Astro.props;
+const fmt = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<article class="card group relative flex flex-col">
+  <div class="flex items-center gap-3 text-xs">
+    <span class="rounded-full bg-brand-50 px-2.5 py-1 font-semibold text-brand-700 dark:bg-brand-950 dark:text-brand-300">{post.data.category}</span>
+    <time datetime={post.data.date.toISOString()} class="text-slate-500">{fmt.format(post.data.date)}</time>
+  </div>
+  <h3 class="mt-4 text-lg font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-brand-300">
+    <a href={`/noutati/${post.id}`} class="after:absolute after:inset-0">{post.data.title}</a>
+  </h3>
+  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{post.data.summary}</p>
+</article>

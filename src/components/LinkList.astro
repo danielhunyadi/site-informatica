@@ -1,0 +1,14 @@
+---
+interface Props { items: { label: string; href: string; note?: string }[] }
+const { items } = Astro.props;
+---
+<ul class="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+  {items.map((i) => (
+    <li>
+      <a href={i.href} target={i.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-brand-50 dark:hover:bg-slate-800">
+        <span><span class="font-medium text-slate-900 dark:text-white">{i.label}</span>{i.note && <span class="block text-sm text-slate-500">{i.note}</span>}</span>
+        <span class="text-brand-600 transition group-hover:translate-x-1 dark:text-brand-300">→</span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,85 @@
+export const OLD = 'https://stiinte.ulbsibiu.ro/info/info';
+
+export const site = {
+  name: 'Informatică ULBS',
+  fullName: 'Domeniul Informatică · Facultatea de Științe',
+  university: 'Universitatea „Lucian Blaga” din Sibiu',
+  description:
+    'Programele de licență și master în Informatică de la Facultatea de Științe, Universitatea „Lucian Blaga” din Sibiu.',
+};
+
+export const contact = {
+  address: 'Str. Dr. Ion Rațiu nr. 5-7, 550012 Sibiu, România',
+  phone: '+40 269 216 642',
+  phoneHref: '+40269216642',
+  fax: '+40 269 216 617',
+  email: 'stiinte@ulbsibiu.ro',
+  mapUrl: 'https://www.openstreetmap.org/search?query=Str.%20Dr.%20Ion%20Ratiu%205-7%20Sibiu',
+};
+
+export type NavItem = { label: string; href: string; external?: boolean; desc?: string };
+export type NavGroup = { label: string; items: NavItem[] };
+
+export const nav: NavGroup[] = [
+  {
+    label: 'Departament',
+    items: [
+      { label: 'Despre noi', href: '/despre', desc: 'Cine suntem și ce oferim' },
+      { label: 'Echipa', href: '/echipa', desc: 'Cadre didactice și personal' },
+      { label: 'Noutăți', href: '/noutati', desc: 'Știri și anunțuri' },
+      { label: 'Contact', href: '/contact', desc: 'Adresă, telefon, e-mail' },
+    ],
+  },
+  {
+    label: 'Programe',
+    items: [
+      { label: 'Admitere', href: '/admitere', desc: 'Calendar, acte, taxe' },
+      { label: 'Licență – Informatică', href: '/programe/licenta', desc: '3 ani · 180 ECTS' },
+      { label: 'Master – STIA', href: '/programe/master', desc: '2 ani · 120 ECTS' },
+    ],
+  },
+  {
+    label: 'Studenți',
+    items: [
+      { label: 'Licență / Disertație', href: '/studenti#licenta-disertatie' },
+      { label: 'Orare și structura anului', href: '/studenti#orare' },
+      { label: 'Mobilități Erasmus+', href: '/studenti#erasmus' },
+    ],
+  },
+  {
+    label: 'Cercetare',
+    items: [
+      { label: 'Centrul de cercetare ITI', href: '/cercetare#centru' },
+      { label: 'Conferințe', href: '/cercetare#conferinte' },
+    ],
+  },
+];
+
+export const externalLinks: NavItem[] = [
+  { label: 'ULBS', href: 'https://www.ulbsibiu.ro', external: true },
+  { label: 'Facultatea de Științe', href: 'https://stiinte.ulbsibiu.ro', external: true },
+  { label: 'Centrul de cercetare', href: 'http://rc-iit.ro/', external: true },
+];
+
+export const partners = ['iQuest', 'ProIT', 'RoPardo', 'GSD', 'Continental', 'Visma'];
+
+export const conferences = [
+  {
+    short: 'ICDD',
+    name: 'Imagination, Creativity, Design, Development',
+    freq: 'Anual · mai',
+    desc: 'Conferință internațională de informatică aplicată dedicată tinerilor cercetători: prezentări, sesiuni ale firmelor IT și masă rotundă.',
+  },
+  {
+    short: 'MDIS',
+    name: 'Modelling and Development of Intelligent Systems',
+    freq: 'Bianual · octombrie',
+    desc: 'Conferință internațională care reunește cercetători și studenți în domeniul sistemelor inteligente.',
+  },
+  {
+    short: 'PCID',
+    name: 'Programare, Comunicare, Imaginație, Design',
+    freq: 'Anual · primăvara',
+    desc: 'Conferința națională de informatică pentru elevi de liceu, cu proiecte originale din toată țara.',
+  },
+];

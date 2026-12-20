@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LinkList from '../../components/LinkList.astro';
+import { OLD } from '../../data/site';
+const areas = ['Algoritmi și structuri de date', 'Programare (procedurală, orientată pe obiecte, funcțională)', 'Baze de date', 'Sisteme de operare și rețele', 'Inginerie software', 'Tehnologii web', 'Inteligență artificială', 'Matematică pentru informaticieni'];
+const promotii = ['2024 – 2027', '2023 – 2026', '2022 – 2025', '2021 – 2024'];
+---
+<Base title="Licență – Informatică" description="Programul de licență Informatică, ULBS: 3 ani, 180 ECTS, învățământ cu frecvență.">
+  <PageHeader eyebrow="Programe · Licență" title="Informatică" crumbs={[{ label: 'Programe' }, { label: 'Licență' }]}
+    lead="Program de licență acreditat la ULBS din anul universitar 2010–2011, care te pregătește pentru o carieră în IT sau pentru continuarea studiilor la master.">
+    <dl class="mt-8 grid max-w-2xl grid-cols-3 gap-4">
+      <div class="card p-4"><dt class="text-xs text-slate-500">Durată</dt><dd class="font-display text-2xl font-bold">3 ani</dd></div>
+      <div class="card p-4"><dt class="text-xs text-slate-500">Credite</dt><dd class="font-display text-2xl font-bold">180 ECTS</dd></div>
+      <div class="card p-4"><dt class="text-xs text-slate-500">Formă</dt><dd class="font-display text-2xl font-bold">IF</dd></div>
+    </dl>
+  </PageHeader>
+  <div class="container-site grid gap-14 py-16 lg:grid-cols-[1fr_22rem]">
+    <div>
+      <h2 class="text-2xl font-bold">Ce vei studia</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {areas.map((a) => <li class="flex gap-3 rounded-xl border border-slate-200 p-4 dark:border-slate-800"><span class="text-accent-500">✓</span><span>{a}</span></li>)}
+      </ul>
+      <h2 class="mt-14 text-2xl font-bold">După absolvire</h2>
+      <p class="mt-4 max-w-2xl">Absolvenții lucrează ca dezvoltatori software, ingineri de testare, administratori de baze de date sau analiști, adesea la firmele partenere unde au făcut practica. Pot continua studiile la masterul <a href="/programe/master" class="font-medium text-brand-700 underline dark:text-brand-300">STIA</a>.</p>
+    </div>
+    <aside>
+      <h2 class="text-lg font-bold">Planuri de învățământ</h2>
+      <p class="mt-1 text-sm text-slate-500">Pe promoții</p>
+      <div class="mt-4"><LinkList items={promotii.map((p) => ({ label: `Promoția ${p}`, href: `${OLD}/oferta_educationala/licenta/` }))} /></div>
+      <a href="/admitere" class="btn-primary mt-6 w-full">Admitere licență</a>
+    </aside>
+  </div>
+</Base>

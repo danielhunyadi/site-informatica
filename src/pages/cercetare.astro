@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { conferences, OLD } from '../data/site';
+---
+<Base title="Cercetare" description="Centrul de Cercetare ITI și conferințele organizate de Informatică ULBS: ICDD, MDIS, PCID.">
+  <PageHeader eyebrow="Cercetare" title="Cercetare și conferințe" crumbs={[{ label: 'Cercetare' }]} lead="Cercetare aplicată în informatică, cu implicarea directă a studenților." />
+  <section id="centru" class="container-site scroll-mt-24 py-16">
+    <div class="grid items-center gap-10 rounded-3xl border border-slate-200 bg-slate-50 p-8 sm:p-12 md:grid-cols-[1.5fr_1fr] dark:border-slate-800 dark:bg-slate-900">
+      <div>
+        <p class="eyebrow">Centrul de cercetare</p>
+        <h2 class="mt-2 text-3xl font-bold">Informatică și Tehnologia Informației (ITI)</h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">Centrul reunește cadre didactice și studenți în proiecte de cercetare și organizează conferințele departamentului. Studenții interesați se pot alătura încă din timpul licenței.</p>
+      </div>
+      <div class="md:text-right"><a href="http://rc-iit.ro/" target="_blank" rel="noopener" class="btn-primary">Site-ul centrului ↗</a></div>
+    </div>
+  </section>
+  <section id="conferinte" class="container-site scroll-mt-24">
+    <h2 class="text-3xl font-bold">Conferințe</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {conferences.map((c) => (
+        <div class="card">
+          <p class="font-display text-3xl font-bold text-brand-600 dark:text-brand-300">{c.short}</p>
+          <p class="mt-1 text-xs font-medium uppercase tracking-wide text-slate-500">{c.freq}</p>
+          <h3 class="mt-4 font-semibold">{c.name}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{c.desc}</p>
+        </div>
+      ))}
+    </div>
+    <a href={`${OLD}/cercetare/conferinte/`} target="_blank" rel="noopener" class="btn-ghost mt-8">Arhiva manifestărilor științifice ↗</a>
+  </section>
+</Base>

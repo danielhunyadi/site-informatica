@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { partners } from '../data/site';
+---
+<Base title="Despre noi" description="Domeniul Informatică al Facultății de Științe, ULBS: programe, parteneriate, cercetare și burse.">
+  <PageHeader eyebrow="Departament" title="Despre noi" crumbs={[{ label: 'Despre noi' }]}
+    lead="Domeniul Informatică face parte din Departamentul de Matematică și Informatică al Facultății de Științe, Universitatea „Lucian Blaga” din Sibiu." />
+  <div class="container-site grid gap-12 py-16 lg:grid-cols-[1fr_20rem]">
+    <div class="prose-site">
+      <h2>Programele noastre</h2>
+      <p>Oferim două programe de studii acreditate: programul de licență <strong>Informatică</strong>, acreditat la ULBS începând cu anul universitar 2010–2011, și programul de master <strong>Sisteme și tehnologii informatice avansate (STIA)</strong>, unde absolvenții licenței își pot continua studiile.</p>
+      <h2>Aproape de industrie</h2>
+      <p>Colaborăm cu firme IT precum {partners.join(', ')} și altele. Prin aceste parteneriate, studenții au acces la stagii de practică, programe de training, burse private și locuri de muncă part-time încă din primii ani de studiu.</p>
+      <h2>Competiții</h2>
+      <p>Studenții noștri participă la hackathoane, la olimpiadele naționale studențești de informatică și la concursuri de proiecte.</p>
+      <h2>Cercetare</h2>
+      <p>Studenții se pot alătura <a href="/cercetare#centru">Centrului de Cercetare în Informatică și Tehnologia Informației (ITI)</a> și pot participa la conferințe naționale și internaționale. Organizăm anual conferința internațională <em>Imagination, Creativity, Design, Development</em>, bianual conferința <em>Modelling and Development of Intelligent Systems</em> și anual conferința națională pentru liceeni <em>Programare, Comunicare, Imaginație, Design</em>.</p>
+      <h2>Burse</h2>
+      <ul><li>Burse de studiu</li><li>Burse de merit și de excelență</li><li>Burse sociale</li><li>Burse private oferite de parteneri</li></ul>
+    </div>
+    <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <div class="card"><p class="font-display text-4xl font-bold text-brand-600 dark:text-brand-300">2010</p><p class="mt-1 text-sm">anul acreditării programului de licență</p></div>
+      <div class="card"><p class="font-display text-4xl font-bold text-brand-600 dark:text-brand-300">2</p><p class="mt-1 text-sm">programe acreditate: licență și master</p></div>
+      <div class="card"><p class="font-display text-4xl font-bold text-brand-600 dark:text-brand-300">3</p><p class="mt-1 text-sm">conferințe organizate periodic</p></div>
+      <a href="/contact" class="btn-primary w-full">Contactează-ne</a>
+    </aside>
+  </div>
+</Base>
