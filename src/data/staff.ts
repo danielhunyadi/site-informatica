@@ -22,7 +22,7 @@ const team: Person[] = [
   { title: 'Lect. univ. dr.', firstName: 'Elena Alina', lastName: 'Pitic', email: 'alina.pitic@ulbsibiu.ro', photo: 'alina.pitic.jpg' },
   { title: 'Asist. univ. drd.', firstName: 'Cristina-Elena', lastName: 'Răulea', email: 'cristina.raulea@ulbsibiu.ro', photo: 'cristina.raulea.jpg' },
   { title: 'Conf. univ. dr.', firstName: 'Florin', lastName: 'Stoica', email: 'florin.stoica@ulbsibiu.ro', web: 'https://web.ulbsibiu.ro/florin.stoica/html', photo: 'florin.stoica.jpg' },
-  { title: 'Conf. univ. dr.', firstName: 'Laura-Florentina', lastName: 'Stoica', email: 'laura.cacovean@ulbsibiu.ro', web: 'https://web.ulbsibiu.ro/laura.cacovean/html/pag_pers', photo: 'laura.stoica.jpg' },
+  { title: 'Conf. univ. dr.', firstName: 'Laura-Florentina', lastName: 'Stoica', email: 'laura.stoica@ulbsibiu.ro', web: 'https://web.ulbsibiu.ro/laura.cacovean/html/pag_pers', photo: 'laura.stoica.jpg' },
   { title: 'Lect. univ. dr.', firstName: 'Oana-Adriana', lastName: 'Țicleanu', email: 'oana.ticleanu@ulbsibiu.ro', photo: 'oana.ticleanu.jpg' },
 ];
 
