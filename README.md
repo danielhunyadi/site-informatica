@@ -61,9 +61,20 @@ category: Anunț   # Admitere | Conferință | Studenți | Anunț
 Textul știrii, în Markdown.
 ```
 
+## Documente (PDF / DOC)
+Documentele sunt în `public/docs/<secțiune>/` și sunt listate în `src/data/docs.ts`.
+Pentru un document nou: copiați fișierul în `public/docs/...` și adăugați o intrare în `docs.ts`.
+`scripts/download-docs.sh` re-descarcă setul inițial de pe site-ul vechi.
+
+Planurile de învățământ pe promoții și arhivele (admitere, orare) trimit încă spre site-ul vechi.
+
+## Publicare pe GitHub Pages
+La fiecare push pe `main`, workflow-ul `.github/workflows/deploy.yml` construiește și publică site-ul
+la `https://<user>.github.io/<repo>/`. Prima dată: **Settings → Pages → Source: GitHub Actions**.
+Link-urile interne trec prin `u()` din `src/lib/url.ts`, ca să funcționeze sub subcalea `/<repo>/`.
+Pentru un domeniu propriu, ștergeți `BASE_PATH` din workflow și setați `SITE_URL`.
+
 ## De completat
-- Documentele PDF (admitere, planuri de învățământ, orare) încă trimit spre paginile site-ului vechi.
-  La migrare, puneți PDF-urile în `public/docs/` și actualizați link-urile.
 - Pagina de licență conține o listă generală de discipline; înlocuiți-o cu planul de învățământ real.
 - Data știrii „Admitere 2026” (1 martie) este provizorie.
 - Adresa `ionela.maniua@ulbsibiu.ro` e preluată exact de pe site-ul vechi (posibil greșeală de tipar).

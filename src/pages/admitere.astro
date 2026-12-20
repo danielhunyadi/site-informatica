@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import LinkList from '../components/LinkList.astro';
 import { OLD } from '../data/site';
-const docs = `${OLD}/oferta_educationala/admitere/`;
+import { admitere2026, toLinks } from '../data/docs';
 const steps = [
   { t: 'Alege programul', d: 'Licență în Informatică sau master STIA.' },
   { t: 'Pregătește actele', d: 'Verifică lista actelor necesare pentru programul ales.' },
@@ -29,28 +29,15 @@ const steps = [
   <section class="container-site grid gap-10 pb-8 lg:grid-cols-2">
     <div>
       <h2 class="text-2xl font-bold">Licență – Informatică</h2>
-      <div class="mt-6"><LinkList items={[
-        { label: 'Calendar, criterii și locuri', href: docs, note: 'PDF · 2026' },
-        { label: 'Acte necesare', href: docs, note: 'PDF' },
-        { label: 'Taxe de studiu', href: docs, note: 'PDF' },
-      ]} /></div>
+      <div class="mt-6"><LinkList items={toLinks(admitere2026.licenta)} /></div>
     </div>
     <div>
       <h2 class="text-2xl font-bold">Master – STIA</h2>
-      <div class="mt-6"><LinkList items={[
-        { label: 'Calendar, criterii și locuri', href: docs, note: 'PDF · 2026' },
-        { label: 'Acte necesare', href: docs, note: 'PDF' },
-        { label: 'Taxe de studiu', href: docs, note: 'PDF' },
-      ]} /></div>
+      <div class="mt-6"><LinkList items={toLinks(admitere2026.master)} /></div>
     </div>
   </section>
   <section class="container-site py-12">
     <h2 class="text-2xl font-bold">Documente generale</h2>
-    <div class="mt-6 max-w-3xl"><LinkList items={[
-      { label: 'Regulamentul de admitere ULBS 2026', href: docs, note: 'PDF' },
-      { label: 'Ghid de înscriere online', href: docs, note: 'PDF' },
-      { label: 'Criterii și condiții speciale (Anexa 8)', href: docs, note: 'PDF' },
-      { label: 'Arhiva admiterilor anterioare', href: docs },
-    ]} /></div>
+    <div class="mt-6 max-w-3xl"><LinkList items={[...toLinks(admitere2026.general), { label: 'Arhiva admiterilor anterioare', href: `${OLD}/oferta_educationala/admitere/` }]} /></div>
   </section>
 </Base>

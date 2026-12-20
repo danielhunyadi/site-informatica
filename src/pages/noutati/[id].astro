@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -16,6 +17,6 @@ const fmt = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', ye
     crumbs={[{ label: 'Noutăți', href: '/noutati' }, { label: post.data.title }]} />
   <article class="container-site py-14">
     <div class="prose-site"><Content /></div>
-    <a href="/noutati" class="btn-ghost mt-12">← Înapoi la noutăți</a>
+    <a href={u('/noutati')} class="btn-ghost mt-12">← Înapoi la noutăți</a>
   </article>
 </Base>

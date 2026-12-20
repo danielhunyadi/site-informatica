@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import LinkList from '../../components/LinkList.astro';
@@ -22,13 +23,13 @@ const promotii = ['2024 – 2027', '2023 – 2026', '2022 – 2025', '2021 – 2
         {areas.map((a) => <li class="flex gap-3 rounded-xl border border-slate-200 p-4 dark:border-slate-800"><span class="text-accent-500">✓</span><span>{a}</span></li>)}
       </ul>
       <h2 class="mt-14 text-2xl font-bold">După absolvire</h2>
-      <p class="mt-4 max-w-2xl">Absolvenții lucrează ca dezvoltatori software, ingineri de testare, administratori de baze de date sau analiști, adesea la firmele partenere unde au făcut practica. Pot continua studiile la masterul <a href="/programe/master" class="font-medium text-brand-700 underline dark:text-brand-300">STIA</a>.</p>
+      <p class="mt-4 max-w-2xl">Absolvenții lucrează ca dezvoltatori software, ingineri de testare, administratori de baze de date sau analiști, adesea la firmele partenere unde au făcut practica. Pot continua studiile la masterul <a href={u('/programe/master')} class="font-medium text-brand-700 underline dark:text-brand-300">STIA</a>.</p>
     </div>
     <aside>
       <h2 class="text-lg font-bold">Planuri de învățământ</h2>
       <p class="mt-1 text-sm text-slate-500">Pe promoții</p>
-      <div class="mt-4"><LinkList items={promotii.map((p) => ({ label: `Promoția ${p}`, href: `${OLD}/oferta_educationala/licenta/` }))} /></div>
-      <a href="/admitere" class="btn-primary mt-6 w-full">Admitere licență</a>
+      <div class="mt-4"><LinkList items={promotii.map((p) => ({ label: `Promoția ${p}`, href: `${OLD}/oferta_educationala/licenta/${p.replace(' – ', '_')}/` }))} /></div>
+      <a href={u('/admitere')} class="btn-primary mt-6 w-full">Admitere licență</a>
     </aside>
   </div>
 </Base>
