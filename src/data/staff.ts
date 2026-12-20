@@ -41,7 +41,6 @@ const associates: Person[] = [
   { firstName: 'George', lastName: 'Zamfir', email: 'georgemadalin.zamfir@ulbsibiu.ro' },
   { firstName: 'Gabriel', lastName: 'Babă', email: 'gabriel.baba@nagarro.com' },
   { firstName: 'Valentin', lastName: 'Ogrean', email: 'valentin.ogrean@gmail.com' },
-  { firstName: 'Ana-Maria', lastName: 'Antonescu', email: 'ana6maria.antonescu@gmail.com' },
   { firstName: 'Alin', lastName: 'Golumbeanu', email: 'golumbeanualin@gmail.com' },
   { firstName: 'Viorel', lastName: 'Porumbescu', email: 'viorelporumbescu@outlook.com' },
 ];
