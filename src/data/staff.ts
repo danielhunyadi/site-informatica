@@ -14,7 +14,7 @@ export const staff: Person[] = [
   { title: 'Lect. univ. dr.', name: 'Ioana-Cristina Cismaș', email: 'cristina.cismas@ulbsibiu.ro' },
   { title: 'Lect. univ. dr.', name: 'Ralf Fabian', email: 'ralf.fabian@ulbsibiu.ro' },
   { title: 'Lect. univ. dr.', name: 'Ioan-Daniel Hunyadi', email: 'daniel.hunyadi@ulbsibiu.ro', web: 'https://web.ulbsibiu.ro/daniel.hunyadi' },
-  { title: 'Lect. univ. dr.', name: 'Ionela Maniu', email: 'ionela.maniua@ulbsibiu.ro' },
+  { title: 'Lect. univ. dr.', name: 'Ionela Maniu', email: 'ionela.maniu@ulbsibiu.ro' },
   { title: 'Lect. univ. dr.', name: 'George Constantin Maniu', email: 'george.maniu@ulbsibiu.ro' },
   { title: 'Lect. univ. dr.', name: 'Mircea-Adrian Mușan', email: 'mircea.musan@ulbsibiu.ro', web: 'https://stiinte.ulbsibiu.ro/info/personal/mircea.musan' },
   { title: 'Lect. univ. dr.', name: 'Elena Alina Pitic', email: 'alina.pitic@ulbsibiu.ro' },
