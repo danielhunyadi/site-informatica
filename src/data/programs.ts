@@ -138,7 +138,7 @@ export const cybersecurity: Program = {
     { label: 'Limba', value: 'Engleză' },
   ],
   skillsTitle: 'Ce vei învăța',
-  skills: ['Analiza și managementul riscurilor cibernetice', 'Criptografie, autentificare și control al accesului', 'Securitatea rețelelor, a aplicațiilor și a cloud-ului', 'Detectarea și prevenirea atacurilor (malware, phishing, DDoS)', 'Răspuns la incidente și criminalistică digitală', 'Standarde și reglementări: GDPR, NIST, ISO/IEC 27001'],
+  skills: ['Analiza și managementul riscurilor cibernetice', 'Criptografie, autentificare și control al accesului', 'Securitatea rețelelor, a aplicațiilor și a cloud-ului', 'Detectarea și prevenirea atacurilor (malware, phishing, DDoS)', 'Răspuns la incidente și criminalitate digitală', 'Standarde și reglementări: GDPR, NIST, ISO/IEC 27001'],
   curriculumNote: 'Conform planului de învățământ 2026–2028. Disciplinele se predau în limba engleză.',
   semesters: [
     { s: 'Anul I · Semestrul 1', c: ['Cybersecurity Introduction', 'Security of Information Systems', 'Open Source Intelligence (OSINT)', 'Security in Cloud'] },
@@ -146,7 +146,7 @@ export const cybersecurity: Program = {
     { s: 'Anul II · Semestrul 3', c: ['Computer Network Defence', 'AI/ML for Offensive and Defensive Cyber Security Operations', 'Risk and Damage Management. Organizational Resilience', 'Professional Ethics and Intellectual Property', 'Opțional: Security of Distributed Databases / Security and Privacy'] },
     { s: 'Anul II · Semestrul 4', c: ['IT Systems Audit and Security Risk Management', 'Web Applications Security', 'Digital Forensics', 'Opțional: Security Management / Project Management in Cybersecurity', 'Dissertation Preparation'] },
   ],
-  careers: ['Expert în criminalistică informatică (computer forensics)', 'Administrator de securitate ICT', 'Consultant în securitatea sistemelor ICT', 'Manager de securitate a sistemelor ICT', 'Inginer de tehnologii semantice'],
+  careers: ['Expert în criminalitate informatică (computer forensics)', 'Administrator de securitate ICT', 'Consultant în securitatea sistemelor ICT', 'Manager de securitate a sistemelor ICT', 'Inginer de tehnologii semantice'],
   admission: 'Pot candida absolvenții de studii de licență sau cei cu o calificare echivalentă. Admiterea constă într-o probă orală și un test de competență lingvistică (ambele cu rezultat admis/respins). Candidații admiși la proba orală sunt clasificați după media examenului de licență.',
   admissionCta: 'Admitere master',
   docs: [pdf('Program description (English)', '/docs/cybersecurity/descriere-program-en.pdf'), pdf('Descrierea programului (română)', '/docs/cybersecurity/descriere-program-ro.pdf')],
