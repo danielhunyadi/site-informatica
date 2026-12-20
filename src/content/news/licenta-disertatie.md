@@ -1,6 +1,6 @@
 ---
 title: Licență / disertație – dosarul de înscriere
-date: 2024-07-01
+date: 2026-12-20
 summary: "Lista documentelor necesare pentru dosarul de înscriere la examenul de licență sau disertație."
 category: Studenți
 ---
