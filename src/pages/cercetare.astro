@@ -19,12 +19,13 @@ import { conferences, OLD } from '../data/site';
     <h2 class="text-3xl font-bold">Conferințe</h2>
     <div class="mt-8 grid gap-6 md:grid-cols-3">
       {conferences.map((c) => (
-        <div class="card">
+        <a href={c.url} target="_blank" rel="noopener" class="card group flex flex-col">
           <p class="font-display text-3xl font-bold text-brand-600 dark:text-brand-300">{c.short}</p>
           <p class="mt-1 text-xs font-medium uppercase tracking-wide text-slate-500">{c.freq}</p>
           <h3 class="mt-4 font-semibold">{c.name}</h3>
           <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{c.desc}</p>
-        </div>
+          <span class="mt-auto pt-4 text-sm font-semibold text-brand-700 group-hover:underline dark:text-brand-300">Site-ul conferinței ↗</span>
+        </a>
       ))}
     </div>
     <a href={`${OLD}/cercetare/conferinte/`} target="_blank" rel="noopener" class="btn-ghost mt-8">Arhiva manifestărilor științifice ↗</a>

@@ -67,18 +67,21 @@ export const partners = ['iQuest', 'ProIT', 'RoPardo', 'GSD', 'Continental', 'Vi
 export const conferences = [
   {
     short: 'ICDD',
+    url: 'https://conferences.ulbsibiu.ro/icdd/',
     name: 'Imagination, Creativity, Design, Development',
     freq: 'Anual · mai',
     desc: 'Conferință internațională de informatică aplicată dedicată tinerilor cercetători: prezentări, sesiuni ale firmelor IT și masă rotundă.',
   },
   {
     short: 'MDIS',
+    url: 'https://conferences.ulbsibiu.ro/mdis',
     name: 'Modelling and Development of Intelligent Systems',
     freq: 'Bianual · octombrie',
     desc: 'Conferință internațională care reunește cercetători și studenți în domeniul sistemelor inteligente.',
   },
   {
     short: 'PCID',
+    url: 'https://infopapers.ro/pcid/',
     name: 'Programare, Comunicare, Imaginație, Design',
     freq: 'Anual · primăvara',
     desc: 'Conferința națională de informatică pentru elevi de liceu, cu proiecte originale din toată țara.',
