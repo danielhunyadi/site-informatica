@@ -27,4 +27,4 @@ get "$L/formatul%20lucrarii%20de%20disertatie.pdf" licenta-disertatie-2025/forma
 get "$L/evaluare_licenta_disertatie.pdf"           licenta-disertatie-2025/evaluare-licenta-disertatie.pdf
 get "$L/indrumar_evaluare_lucari.pdf"              licenta-disertatie-2025/indrumar-evaluare-lucrari.pdf
 
-get "info_studenti/orare/2025_2026/structura-anului-universitar-2025-2026.pdf" orare/structura-anului-universitar-2025-2026.pdf
+B=https://stiinte.ulbsibiu.ro get "oferta-educationala/pdf/structura-anului-universitar-2026-2027.pdf" orare/structura-anului-universitar-2026-2027.pdf
