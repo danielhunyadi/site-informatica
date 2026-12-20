@@ -34,7 +34,7 @@ export const licentaDisertatie2025: Doc[] = [
 ];
 
 export const structuraAnului: Doc[] = [
-  { label: 'Structura anului universitar 2025–2026', file: '/docs/orare/structura-anului-universitar-2025-2026.pdf', note: 'PDF · 2026' },
+  { label: 'Structura anului universitar 2026–2027', file: '/docs/orare/structura-anului-universitar-2026-2027.pdf', note: 'PDF · 2026' },
 ];
 
 export const erasmusLinks = [

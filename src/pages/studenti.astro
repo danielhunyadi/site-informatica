@@ -2,11 +2,10 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import LinkList from '../components/LinkList.astro';
-import { OLD } from '../data/site';
 import { licentaDisertatie2025, structuraAnului, erasmusLinks, toLinks } from '../data/docs';
 const sections = [
-  { id: 'licenta-disertatie', t: 'Licență / Disertație 2025', d: 'Tematica pentru proba scrisă, fișele de înscriere, formatul lucrării și criteriile de evaluare.', items: toLinks(licentaDisertatie2025) },
-  { id: 'orare', t: 'Orare și structura anului', d: 'Structura anului universitar (semestre, sesiuni, vacanțe). Orarele pe ani de studiu se găsesc pe pagina facultății.', items: [...toLinks(structuraAnului), { label: 'Orare și arhivă (site-ul vechi)', href: `${OLD}/info_studenti/orare/` }] },
+  { id: 'licenta-disertatie', t: 'Licență / Disertație 2026', d: 'Tematica pentru proba scrisă, fișele de înscriere, formatul lucrării și criteriile de evaluare.', items: toLinks(licentaDisertatie2025) },
+  { id: 'orare', t: 'Orare și structura anului', d: 'Structura anului universitar (semestre, sesiuni, vacanțe). Orarul se găsește pe platforma de orare a universității.', items: [...toLinks(structuraAnului), { label: 'Orar', href: 'https://schedule.ulbsibiu.ro' }] },
   { id: 'erasmus', t: 'Mobilități Erasmus+', d: 'Studiu, practică și programe intensive scurte în universități partenere din Europa, plus mobilități SEE.', items: erasmusLinks },
 ];
 ---
