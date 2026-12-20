@@ -62,7 +62,7 @@ export const externalLinks: NavItem[] = [
   { label: 'Centrul de cercetare', href: 'http://rc-iit.ro/', external: true },
 ];
 
-export const partners = ['iQuest', 'ProIT', 'RoPardo', 'GSD', 'Continental', 'Visma'];
+export const partners = ['Nagarro', 'ProIT', 'RoPardo', 'GSD', 'Continental', 'Visma', 'Sibiu IT Cluster', 'Agile Network Technologies', 'IT Perspective', 'Marquardt', 'NXP Semiconductors', 'Agile Freaks'];
 
 export const conferences = [
   {
