@@ -1,30 +1,5 @@
 ---
-import { u } from '../../lib/url';
-import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import LinkList from '../../components/LinkList.astro';
-import { OLD } from '../../data/site';
-const promotii = [['2025 – 2027', '2025_2027'], ['2024 – 2026', '2024_2026']];
+import ProgramPage from '../../components/ProgramPage.astro';
+import { stia } from '../../data/programs';
 ---
-<Base title="Master – STIA" description="Masterul Sisteme și tehnologii informatice avansate (STIA), ULBS: 2 ani, 120 ECTS.">
-  <PageHeader eyebrow="Programe · Master" title="Sisteme și tehnologii informatice avansate" crumbs={[{ label: 'Programe' }, { label: 'Master STIA' }]}
-    lead="Program de master acreditat, gândit ca o continuare firească a licenței în Informatică, cu accent pe tehnologii avansate și cercetare aplicată.">
-    <dl class="mt-8 grid max-w-xl grid-cols-2 gap-4">
-      <div class="card p-4"><dt class="text-xs text-slate-500">Durată</dt><dd class="font-display text-2xl font-bold">2 ani</dd></div>
-      <div class="card p-4"><dt class="text-xs text-slate-500">Credite</dt><dd class="font-display text-2xl font-bold">120 ECTS</dd></div>
-    </dl>
-  </PageHeader>
-  <div class="container-site grid gap-14 py-16 lg:grid-cols-[1fr_22rem]">
-    <div class="prose-site">
-      <h2>De ce STIA</h2>
-      <p>Masterul aprofundează domenii precum sistemele inteligente, arhitecturile software moderne și tehnologiile emergente, în strânsă legătură cu <a href={u('/cercetare')}>Centrul de Cercetare ITI</a> și cu partenerii din industrie.</p>
-      <p>Te interesează securitatea informatică? Departamentul oferă și masterul <a href={u('/programe/cybersecurity')}>Cybersecurity</a>, predat în limba engleză.</p>
-      <p>Studenții masteranzi își pot prezenta lucrările la conferințele organizate de departament, precum ICDD și MDIS.</p>
-    </div>
-    <aside>
-      <h2 class="text-lg font-bold">Planuri de învățământ</h2>
-      <div class="mt-4"><LinkList items={promotii.map(([l, p]) => ({ label: `Promoția ${l}`, href: `${OLD}/oferta_educationala/master/${p}/` }))} /></div>
-      <a href={u('/admitere')} class="btn-primary mt-6 w-full">Admitere master</a>
-    </aside>
-  </div>
-</Base>
+<ProgramPage p={stia} />

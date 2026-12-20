@@ -43,6 +43,8 @@ src/
   content.config.ts     ← schema știrilor (titlu, dată, rezumat, categorie)
   data/site.ts          ← meniu, contact, parteneri, conferințe
   data/staff.ts         ← lista cadrelor didactice
+  data/programs.ts      ← conținutul paginilor de program (licență, STIA, Cybersecurity)
+  components/ProgramPage.astro ← șablonul comun al paginilor de program
   layouts/Base.astro    ← <head>, SEO, header, footer, temă dark/light
   components/           ← Header, Footer, PageHeader, NewsCard, LinkList
   pages/                ← o pagină = un fișier (rutare după nume)
@@ -67,7 +69,7 @@ Documentele sunt în `public/docs/<secțiune>/` și sunt listate în `src/data/d
 Pentru un document nou: copiați fișierul în `public/docs/...` și adăugați o intrare în `docs.ts`.
 `scripts/download-docs.sh` re-descarcă setul inițial de pe site-ul vechi.
 
-Planurile de învățământ pe promoții și arhivele (admitere, orare) trimit încă spre site-ul vechi.
+Arhivele (admitere, orare) și planurile licenței dinainte de 2022 trimit încă spre site-ul vechi.
 
 ## Publicare pe GitHub Pages
 La fiecare push pe `main`, workflow-ul `.github/workflows/deploy.yml` construiește și publică site-ul
@@ -76,5 +78,4 @@ Link-urile interne trec prin `u()` din `src/lib/url.ts`, ca să funcționeze sub
 Pentru un domeniu propriu, ștergeți `BASE_PATH` din workflow și setați `SITE_URL`.
 
 ## De completat
-- Pagina de licență conține o listă generală de discipline; înlocuiți-o cu planul de învățământ real.
 - Data știrii „Admitere 2026” (1 martie) este provizorie.

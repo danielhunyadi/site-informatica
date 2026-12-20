@@ -46,14 +46,3 @@ export const erasmusLinks = [
 
 export const toLinks = (docs: Doc[]) => docs.map((d) => ({ label: d.label, href: d.file, note: d.note }));
 
-export const cybersecurity = {
-  docs: [
-    { label: 'Program description (English)', href: '/docs/cybersecurity/descriere-program-en.pdf', note: 'PDF' },
-    { label: 'Descrierea programului (română)', href: '/docs/cybersecurity/descriere-program-ro.pdf', note: 'PDF' },
-  ],
-  planuri: [
-    { label: 'Promoția 2026 – 2028', href: '/docs/cybersecurity/plan-invatamant-2026-2028.pdf', note: 'PDF' },
-    { label: 'Promoția 2025 – 2027', href: '/docs/cybersecurity/plan-invatamant-2025-2027.pdf', note: 'PDF' },
-    { label: 'Promoția 2024 – 2026', href: '/docs/cybersecurity/plan-invatamant-2024-2026.pdf', note: 'PDF' },
-  ],
-};
