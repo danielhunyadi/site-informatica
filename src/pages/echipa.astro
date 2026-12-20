@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { staff, initials } from '../data/staff';
+import PersonCard from '../components/PersonCard.astro';
+import { staff, associateStaff } from '../data/staff';
 ---
 <Base title="Echipa" description="Cadrele didactice ale domeniului Informatică, ULBS.">
   <PageHeader eyebrow="Departament" title="Echipa" crumbs={[{ label: 'Echipa' }]} lead="Cadrele didactice care predau la programele de licență și master în Informatică." />
@@ -10,31 +11,42 @@ import { staff, initials } from '../data/staff';
       <span class="sr-only">Caută după nume</span>
       <input id="staff-search" type="search" placeholder="Caută după nume…" class="w-full rounded-full border border-slate-300 bg-white px-5 py-3 text-sm shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900" />
     </label>
-    <ul id="staff-list" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {staff.map((p) => (
-        <li class="card flex items-start gap-4" data-name={p.name.toLowerCase()}>
-          <div class="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-800 font-display text-lg font-bold text-white">{initials(p.name)}</div>
-          <div class="min-w-0">
-            <p class="text-xs font-medium text-slate-500">{p.title}</p>
-            <h2 class="text-lg font-semibold">{p.name}</h2>
-            <a href={`mailto:${p.email}`} class="mt-1 block truncate text-sm text-brand-700 hover:underline dark:text-brand-300">{p.email}</a>
-            {p.web && <a href={p.web} target="_blank" rel="noopener" class="mt-1 inline-block text-sm text-slate-500 hover:text-brand-700">Pagină personală ↗</a>}
-          </div>
-        </li>
-      ))}
-    </ul>
+
+    <section data-staff-section class="mt-12">
+      <h2 class="text-2xl font-bold">Cadre didactice</h2>
+      <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {staff.map((p) => <PersonCard p={p} />)}
+      </ul>
+    </section>
+
+    <section data-staff-section class="mt-16">
+      <h2 class="text-2xl font-bold">Cadre didactice asociate</h2>
+      <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {associateStaff.map((p) => <PersonCard p={p} />)}
+      </ul>
+    </section>
+
     <p id="staff-empty" class="mt-8 hidden text-slate-500">Niciun rezultat.</p>
   </div>
 </Base>
 <script>
   const input = document.getElementById('staff-search') as HTMLInputElement;
-  const items = [...document.querySelectorAll<HTMLElement>('#staff-list > li')];
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-staff-section]')];
   const empty = document.getElementById('staff-empty')!;
   const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   input.addEventListener('input', () => {
     const q = norm(input.value.trim());
-    let shown = 0;
-    for (const li of items) { const ok = norm(li.dataset.name!).includes(q); li.hidden = !ok; if (ok) shown++; }
-    empty.classList.toggle('hidden', shown > 0);
+    let total = 0;
+    for (const sec of sections) {
+      let shown = 0;
+      for (const li of sec.querySelectorAll<HTMLElement>('li[data-name]')) {
+        const ok = norm(li.dataset.name!).includes(q);
+        li.hidden = !ok;
+        if (ok) shown++;
+      }
+      sec.hidden = shown === 0;
+      total += shown;
+    }
+    empty.classList.toggle('hidden', total > 0);
   });
 </script>
