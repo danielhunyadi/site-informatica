@@ -5,7 +5,7 @@ export const site = {
   fullName: 'Domeniul Informatică · Facultatea de Științe',
   university: 'Universitatea „Lucian Blaga” din Sibiu',
   description:
-    'Programele de licență și master în Informatică de la Facultatea de Științe, Universitatea „Lucian Blaga” din Sibiu.',
+    'Programele de licență și master (STIA, Cybersecurity) în Informatică de la Facultatea de Științe, Universitatea „Lucian Blaga” din Sibiu.',
 };
 
 export const contact = {
@@ -36,6 +36,7 @@ export const nav: NavGroup[] = [
       { label: 'Admitere', href: '/admitere', desc: 'Calendar, acte, taxe' },
       { label: 'Licență – Informatică', href: '/programe/licenta', desc: '3 ani · 180 ECTS' },
       { label: 'Master – STIA', href: '/programe/master', desc: '2 ani · 120 ECTS' },
+      { label: 'Master – Cybersecurity (EN)', href: '/programe/cybersecurity', desc: '2 ani · 120 ECTS · în limba engleză' },
     ],
   },
   {
