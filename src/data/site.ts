@@ -62,7 +62,20 @@ export const externalLinks: NavItem[] = [
   { label: 'Centrul de cercetare', href: 'http://rc-iit.ro/', external: true },
 ];
 
-export const partners = ['Sibiu IT Cluster', 'Agile Freaks', 'Agile Network Technologies', 'Aumovio', 'GSD', 'IT Perspective', 'Marquardt', 'Nagarro', 'NXP Semiconductors', 'ProIT', 'RoPardo', 'Visma'];
+export const partners = [
+  { name: 'Sibiu IT Cluster', url: 'https://sibiu-it.ro/' },
+  { name: 'Agile Freaks', url: 'https://www.agilefreaks.com/' },
+  { name: 'Agile Network Technologies', url: 'https://agilenetworks.tech/' },
+  { name: 'Aumovio', url: 'https://www.aumovio.com/en' },
+  { name: 'GSD', url: 'https://gsdgroup.net/' },
+  { name: 'IT Perspective', url: 'https://www.itperspectives.ro/' },
+  { name: 'Marquardt', url: 'https://www.marquardt.com/' },
+  { name: 'Nagarro', url: 'https://www.nagarro.com/en/' },
+  { name: 'NXP Semiconductors', url: 'https://www.nxp.com/' },
+  { name: 'ProIT', url: 'https://in-tech.com/en/proit/' },
+  { name: 'RoPardo', url: 'https://ropardo.ro/' },
+  { name: 'Visma', url: 'https://www.visma.com/' },
+];
 
 export const conferences = [
   {
