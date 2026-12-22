@@ -1,13 +1,36 @@
 ---
 import { u } from '../lib/url';
-import { erasmusStories } from '../data/erasmus';
+import { erasmusStories, bip } from '../data/erasmus';
 import { getLang } from '../i18n';
 const lang = getLang(Astro.url);
 const title = lang === 'en' ? 'Photos of Erasmus students from the Computer Science programme' : 'Imagini cu studenții Erasmus de la specializarea Informatică';
 const [qo, qc] = lang === 'en' ? ['“', '”'] : ['„', '”'];
 const note = lang === 'en' ? 'Quotes translated from Romanian.' : '';
 ---
-<section id="erasmus-imagini" class="scroll-mt-24">
+<section id="erasmus-bip" class="scroll-mt-24">
+  <h3 class="text-xl font-bold">{bip.title[lang]}</h3>
+  <p class="mt-3 max-w-4xl text-slate-600 dark:text-slate-400" set:html={bip.intro[lang]} />
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {bip.photos.map((p) => (
+      <a href={u(`/images/erasmus/${p}`)} target="_blank" rel="noopener"><img src={u(`/images/erasmus/${p}`)} alt="BIP Project Challenge 2025, L’Aquila" loading="lazy" class="h-96 w-full rounded-xl object-cover" /></a>
+    ))}
+  </div>
+  <div class="mt-6 grid gap-5 lg:grid-cols-3">
+    {bip.places.map((x) => (
+      <article class="card">
+        <p class="eyebrow">{x.place[lang]}</p>
+        <h4 class="mt-2 font-semibold italic">{x.project}</h4>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{x.desc}</p>
+        <p class="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">{lang === 'en' ? 'Team members' : 'Echipa'}</p>
+        <ul class="mt-2 space-y-1 text-sm">
+          {x.team.map((m) => m.startsWith('**') ? <li class="font-semibold text-brand-800 dark:text-brand-200">{m.replaceAll('**', '')}</li> : <li>{m}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section id="erasmus-imagini" class="mt-16 scroll-mt-24">
   <h3 class="text-xl font-bold">{title}</h3>
   {note && <p class="mt-1 text-sm text-slate-500">{note}</p>}
   <div class="mt-8 space-y-10">

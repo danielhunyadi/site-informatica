@@ -101,3 +101,36 @@ export const erasmusStories: ErasmusStory[] = [
     photos: [{ src: 'gusteritean-robert.jpg' }],
   },
 ];
+
+// Blended Intensive Program (BIP) – L'Aquila, iulie 2025. Titlurile proiectelor și echipele sunt în engleză în sursă.
+export const bip = {
+  title: {
+    ro: 'Imagini cu studenții de la domeniul Informatică (Licență și Master)',
+    en: 'Photos of Computer Science students (Bachelor’s and Master’s)',
+  },
+  intro: {
+    ro: 'Printre studenții câștigători care au participat la <b>Blended Intensive Program (BIP) – Work und AI: new jobs and careers in the Digital Age (Project Challenge 2025)</b>, găzduit de Universitatea din L’Aquila, Italia, se numără și studenți de la domeniul Informatică, de la Facultatea de Științe: Moldovan Lucian, Ciobanu Sorina (Informatică), Smaranda Aida (Sisteme și Tehnologii Informatice Avansate – STIA) și Husac Felix (Cybersecurity). <b>Perioada mobilității: 7–11 iulie 2025.</b>',
+    en: 'Among the winning students of the <b>Blended Intensive Program (BIP) – Work und AI: new jobs and careers in the Digital Age (Project Challenge 2025)</b>, hosted by the University of L’Aquila, Italy, are Computer Science students from the Faculty of Sciences: Lucian Moldovan, Sorina Ciobanu (Computer Science), Aida Smaranda (Advanced Computer Systems and Technologies – STIA) and Felix Husac (Cybersecurity). <b>Mobility period: 7–11 July 2025.</b>',
+  },
+  photos: ['bip-laquila-locul-1.jpg', 'bip-laquila-locul-2.jpg'],
+  places: [
+    {
+      place: { ro: 'Locul 1', en: '1st place' },
+      project: 'Analysis on the Use of AI in Rainforest Connection and Its Impact',
+      desc: 'This project explored how AI supports biodiversity conservation and environmental monitoring through acoustic analysis in rainforest ecosystems.',
+      team: ['Victoria Zueva – Czech University of Life Sciences, Nature Conservation / Environmental Engineering', '**Felix Husac – Lucian Blaga University of Sibiu, Cybersecurity**', 'Elmar Hatamov – Czech University of Life Sciences, Environmental Data Science', 'Jacobo José Guijarro Villalba – University of Extremadura, Industrial Engineering'],
+    },
+    {
+      place: { ro: 'Locul 2', en: '2nd place' },
+      project: 'Kaufland’s Digital AI Transformation',
+      desc: 'An analysis of how AI technologies are driving operational excellence, supply chain efficiency, and customer engagement in retail.',
+      team: ['Mihail Neagu – Lucian Blaga University of Sibiu, Mathematics-Informatics', '**Ciobanu Sorina – Lucian Blaga University of Sibiu, Informatics**', 'Ciro Fernando Diaz T. – Czech University of Life Sciences, Data Science', 'Dorisena Begaj – Czech University of Life Sciences, Data Science', '**Moldovan Lucian – Lucian Blaga University of Sibiu, Informatics**'],
+    },
+    {
+      place: { ro: 'Locul 3', en: '3rd place' },
+      project: 'Toyota’s AI-Driven Transformation',
+      desc: 'A strategic and technical review of how Toyota integrates AI into robotics, manufacturing, and digital transformation.',
+      team: ['Peteleaza Denisa-Andreea – Lucian Blaga University of Sibiu, Smart Manufacturing Systems and Technologies', 'Dincă Sergiu Deliano Alexandru – Lucian Blaga University of Sibiu, Robotics', '**Smaranda Aida-Maria – Lucian Blaga University of Sibiu, Advanced Informatic Technologies and Systems**', 'Manuel Medina Parra – University of Extremadura, Electronic'],
+    },
+  ],
+};
