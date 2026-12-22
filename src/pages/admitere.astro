@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import LinkList from '../components/LinkList.astro';
@@ -17,6 +18,12 @@ const steps = [
       <a href="https://stiinte.ulbsibiu.ro/admitere/" target="_blank" rel="noopener" class="btn-ghost">Admitere Facultatea de Științe ↗</a>
     </div>
   </PageHeader>
+  <section class="container-site pt-12">
+    <a href={u('/images/admitere/afis-informatica.jpg')} target="_blank" rel="noopener" class="block overflow-hidden rounded-3xl border border-slate-200 shadow-sm transition hover:shadow-lg dark:border-slate-800">
+      <img src={u('/images/admitere/afis-informatica.jpg')} width="1536" height="1024" loading="lazy" class="w-full" alt="Afiș Domeniul Informatică, ULBS: studii de licență (Informatică) și de master (Sisteme și Tehnologii Informatice Avansate, Cybersecurity în limba engleză), domenii de studiu, parteneri și date de contact." />
+    </a>
+    <div class="mt-6 max-w-3xl"><LinkList items={[{ label: 'Informatică / Sisteme și Tehnologii Informatice Avansate / Cybersecurity', href: '/docs/admitere/informatica-stia-cybersecurity.pdf', note: 'PDF · detalii despre admitere' }]} /></div>
+  </section>
   <section class="container-site pt-12">
     <div class="flex gap-4 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
       <span class="text-xl" aria-hidden="true">ℹ</span>
