@@ -27,3 +27,10 @@ export const tutors: { program: { ro: string; en: string }; years: Person[][] }[
     years: [[p('nicolae.constantinescu@ulbsibiu.ro')], [p('oana.ticleanu@ulbsibiu.ro')]],
   },
 ];
+
+// Coordonatorii de practică (stagiul de practică de specialitate), 2026–2027.
+export const internship: { program: { ro: string; en: string }; year: number; people: Person[] }[] = [
+  { program: { ro: 'Licență – Informatică', en: 'Bachelor – Computer Science' }, year: 2, people: [p('mircea.musan@ulbsibiu.ro')] },
+  { program: { ro: 'Master – STIA', en: 'Master – STIA' }, year: 1, people: [p('mircea.musan@ulbsibiu.ro')] },
+  { program: { ro: 'Master – Cybersecurity', en: 'Master – Cybersecurity' }, year: 1, people: [p('cristina.cismas@ulbsibiu.ro')] },
+];
