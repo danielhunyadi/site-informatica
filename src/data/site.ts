@@ -42,11 +42,11 @@ export const nav: NavGroup[] = [
   {
     label: 'Studenți',
     items: [
+      { label: 'Orare și structura anului', href: '/studenti#orare' },
       { label: 'Tutori de an', href: '/studenti#tutori' },
       { label: 'Consultații 2026–2027', href: '/studenti#consultatii' },
       { label: 'Practică', href: '/studenti#practica' },
       { label: 'Licență / Disertație', href: '/studenti#licenta-disertatie' },
-      { label: 'Orare și structura anului', href: '/studenti#orare' },
       { label: 'Mobilități Erasmus+', href: '/studenti#erasmus' },
     ],
   },
@@ -137,11 +137,11 @@ export const navEn: NavGroup[] = [
   {
     label: 'Students',
     items: [
+      { label: 'Timetable and academic year', href: '/en/students#orare' },
       { label: 'Year tutors', href: '/en/students#tutori' },
       { label: 'Office hours 2026–2027', href: '/en/students#consultatii' },
       { label: 'Internship', href: '/en/students#practica' },
       { label: 'Bachelor / Master thesis', href: '/en/students#licenta-disertatie' },
-      { label: 'Timetable and academic year', href: '/en/students#orare' },
       { label: 'Erasmus+ mobilities', href: '/en/students#erasmus' },
     ],
   },
