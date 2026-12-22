@@ -1,5 +1,6 @@
 ---
 import PeopleGroups from './PeopleGroups.astro';
+import OfficeHours from './OfficeHours.astro';
 import { tutors, tutorsYear, internship } from '../data/tutors';
 import { getLang } from '../i18n';
 const lang = getLang(Astro.url);
@@ -17,4 +18,5 @@ const tutorGroups = tutors.map((g) => ({ heading: g.program[lang], rows: g.years
 const practiceGroups = internship.map((x) => ({ heading: x.program[lang], rows: [{ label: `${yr} ${x.year}`, people: x.people }] }));
 ---
 <PeopleGroups id="tutori" title={L.t} desc={L.d} groups={tutorGroups} />
+<OfficeHours />
 <PeopleGroups id="practica" title={L.pt} desc={L.pd} groups={practiceGroups} />
