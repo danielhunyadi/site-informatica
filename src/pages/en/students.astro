@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import ErasmusStories from '../../components/ErasmusStories.astro';
 import LinkList from '../../components/LinkList.astro';
 import { licentaDisertatie2025, structuraAnului, erasmusLinks, toLinks } from '../../data/docs';
 const sections = [
@@ -18,5 +19,6 @@ const sections = [
         <LinkList items={s.items} />
       </section>
     ))}
+    <ErasmusStories />
   </div>
 </Base>
