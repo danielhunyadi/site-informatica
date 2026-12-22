@@ -6,16 +6,16 @@ import Tutors from '../components/Tutors.astro';
 import LinkList from '../components/LinkList.astro';
 import { licentaDisertatie2025, structuraAnului, erasmusLinks, toLinks } from '../data/docs';
 const sections = [
-  { id: 'licenta-disertatie', t: 'Licență / Disertație 2026', d: 'Tematica pentru proba scrisă, fișele de înscriere, formatul lucrării și criteriile de evaluare.', items: toLinks(licentaDisertatie2025) },
   { id: 'orare', t: 'Orare și structura anului', d: 'Structura anului universitar (semestre, sesiuni, vacanțe). Orarul se găsește pe platforma de orare a universității.', items: [...toLinks(structuraAnului), { label: 'Orar', href: 'https://schedule.ulbsibiu.ro' }] },
+  { id: 'tutori' },
+  { id: 'licenta-disertatie', t: 'Licență / Disertație 2026', d: 'Tematica pentru proba scrisă, fișele de înscriere, formatul lucrării și criteriile de evaluare.', items: toLinks(licentaDisertatie2025) },
   { id: 'erasmus', t: 'Mobilități Erasmus+', d: 'Studiu, practică și programe intensive scurte în universități partenere din Europa, plus mobilități SEE.', items: erasmusLinks },
 ];
 ---
 <Base title="Studenți" description="Informații pentru studenți: licență și disertație, structura anului, Erasmus+.">
   <PageHeader eyebrow="Studenți" title="Informații pentru studenți" crumbs={[{ label: 'Studenți' }]} lead="Documentele și resursele de care ai nevoie pe parcursul anilor de studiu." />
   <div class="container-site space-y-16 py-16">
-    <Tutors />
-    {sections.map((s) => (
+    {sections.map((s) => s.id === 'tutori' ? <Tutors /> : (
       <section id={s.id} class="grid scroll-mt-24 gap-6 md:grid-cols-[1fr_1.6fr]">
         <div><h2 class="text-2xl font-bold">{s.t}</h2><p class="mt-3 text-slate-600 dark:text-slate-400">{s.d}</p></div>
         <LinkList items={s.items} />
